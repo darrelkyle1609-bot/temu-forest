@@ -1,0 +1,3466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ff5000" />
+  <title>Temu Forest V10 — 99% OFF STUDY!</title>
+  <style>
+    :root {
+      --temu-orange: #ff5000;
+      --temu-red: #e60012;
+      --temu-yellow: #ffe600;
+      --temu-dark: #1a1a1a;
+      --temu-bg: #fff5ee;
+      --card-bg: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Comic Sans MS", "Trebuchet MS", system-ui, sans-serif;
+      background: repeating-linear-gradient(
+        -45deg,
+        #fff5ee,
+        #fff5ee 18px,
+        #ffe7d6 18px,
+        #ffe7d6 36px
+      );
+      color: var(--temu-dark);
+      min-height: 100vh;
+      padding-bottom: 40px;
+    }
+
+    button:focus-visible, input:focus-visible {
+      outline: 3px solid #0d6efd;
+      outline-offset: 2px;
+    }
+
+    .flash-banner {
+      background: linear-gradient(90deg, var(--temu-red), var(--temu-orange), var(--temu-red));
+      color: #fff;
+      text-align: center;
+      padding: 8px 12px;
+      font-weight: 900;
+      font-size: 0.92rem;
+      letter-spacing: 0.4px;
+      border-bottom: 3px dashed var(--temu-yellow);
+    }
+
+    .flash-banner span.tag {
+      background: var(--temu-yellow);
+      color: var(--temu-red);
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin: 0 6px;
+      font-size: 0.82rem;
+      display: inline-block;
+      transform: rotate(-2deg);
+    }
+
+    header {
+      max-width: 1100px;
+      margin: 18px auto 10px;
+      padding: 0 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; }
+
+    .brand-logo {
+      font-size: 2.2rem;
+      background: var(--temu-orange);
+      color: #fff;
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      border: 3px solid var(--temu-red);
+      box-shadow: 3px 3px 0 var(--temu-dark);
+    }
+
+    .brand h1 {
+      font-size: 1.75rem;
+      color: var(--temu-red);
+      text-shadow: 2px 2px 0 var(--temu-yellow);
+      line-height: 1.1;
+    }
+
+    .brand p { font-size: 0.84rem; color: #555; font-weight: bold; }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .wallet-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 3px solid var(--temu-orange);
+      border-radius: 999px;
+      padding: 6px 14px;
+      box-shadow: 3px 3px 0 var(--temu-red);
+      font-weight: 900;
+    }
+
+    .coin-count { color: var(--temu-red); font-size: 1.15rem; }
+
+    .btn-pill {
+      background: #fff;
+      border: 2px solid var(--temu-dark);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      box-shadow: 2px 2px 0 var(--temu-dark);
+    }
+
+    .btn-pill.active {
+      background: #d1e7dd;
+      color: #0f5132;
+      border-color: #0f5132;
+    }
+
+    .btn-spin-open.available {
+      background: var(--temu-yellow);
+      color: var(--temu-red);
+    }
+
+    /* Daily Goal Bar */
+    .goal-banner {
+      max-width: 1068px;
+      margin: 10px auto 0;
+      padding: 10px 16px;
+      background: #fff;
+      border: 3px solid var(--temu-dark);
+      border-radius: 14px;
+      box-shadow: 4px 4px 0 var(--temu-orange);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 1100px) {
+      .goal-banner { margin: 10px 16px 0; }
+    }
+
+    .goal-progress-wrap { flex: 1; min-width: 200px; }
+
+    .goal-text {
+      font-size: 0.84rem;
+      font-weight: 900;
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .main-grid {
+      max-width: 1100px;
+      margin: 16px auto 0;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 880px) {
+      .main-grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 3px solid var(--temu-dark);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 5px 5px 0 var(--temu-orange);
+      position: relative;
+    }
+
+    .card-badge {
+      position: absolute;
+      top: -12px;
+      right: 16px;
+      background: var(--temu-red);
+      color: var(--temu-yellow);
+      font-weight: 900;
+      font-size: 0.75rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 2px solid var(--temu-dark);
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      color: var(--temu-orange);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: 2px solid var(--temu-dark);
+      border-radius: 10px;
+      font-weight: 800;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+
+    button:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: none !important;
+    }
+
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    input[type="number"], input[type="text"] {
+      font-family: inherit;
+      border: 2px solid var(--temu-dark);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 0.82rem;
+      font-weight: bold;
+    }
+
+    .timer-type-toggle {
+      display: flex;
+      background: #f1f1f1;
+      border: 2px solid var(--temu-dark);
+      border-radius: 10px;
+      padding: 3px;
+      margin-bottom: 12px;
+      gap: 4px;
+    }
+
+    .timer-type-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 6px 8px;
+      font-size: 0.85rem;
+      border-radius: 7px;
+    }
+
+    .timer-type-btn.active { background: var(--temu-orange); color: #fff; }
+
+    .stage-box {
+      background: #fff9e6;
+      border: 3px dashed var(--temu-orange);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .plant-display {
+      font-size: 4.2rem;
+      line-height: 1.1;
+      margin: 4px 0;
+      user-select: none;
+    }
+
+    .plant-display.growing { animation: bouncePlant 1.2s infinite alternate; }
+
+    @keyframes bouncePlant {
+      from { transform: scale(1) translateY(0); }
+      to { transform: scale(1.06) translateY(-4px); }
+    }
+
+    .stage-label { font-size: 0.88rem; font-weight: bold; color: #555; min-height: 1.2em; }
+
+    .timer-readout {
+      font-family: "Courier New", monospace;
+      font-size: 3.1rem;
+      font-weight: 900;
+      color: var(--temu-red);
+      margin: 6px 0;
+      text-shadow: 2px 2px 0 var(--temu-yellow);
+    }
+
+    .mode-buttons, .tag-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .inline-custom-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-mode, .btn-tag {
+      background: #fff;
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      box-shadow: 2px 2px 0 var(--temu-dark);
+    }
+
+    .btn-mode.active, .btn-tag.active { background: var(--temu-yellow); color: var(--temu-red); }
+
+    .tag-section-label {
+      font-size: 0.8rem;
+      font-weight: bold;
+      text-align: center;
+      color: #555;
+      margin-bottom: 6px;
+    }
+
+    .action-buttons { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+
+    .shortcut-hint { text-align: center; font-size: 0.75rem; color: #666; margin-top: 8px; }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #ff7a00, var(--temu-red));
+      color: #fff;
+      padding: 11px 22px;
+      font-size: 1.02rem;
+      box-shadow: 3px 3px 0 var(--temu-dark);
+    }
+
+    .btn-finish {
+      background: linear-gradient(180deg, #28a745, #198754);
+      color: #fff;
+      padding: 11px 18px;
+      font-size: 0.96rem;
+      box-shadow: 3px 3px 0 var(--temu-dark);
+    }
+
+    .btn-danger {
+      background: #eee;
+      color: #333;
+      padding: 11px 16px;
+      font-size: 0.95rem;
+      box-shadow: 3px 3px 0 var(--temu-dark);
+    }
+
+    .btn-pause { background: #fff3cd; color: #664d03; padding: 10px 14px; box-shadow: 2px 2px 0 var(--temu-dark); }
+    .btn-distract { background: #f8d7da; color: #842029; padding: 10px 14px; box-shadow: 2px 2px 0 var(--temu-dark); }
+    .study-tools { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin: 12px 0; align-items: center; }
+    .study-tools select { min-width: 0; width: 100%; padding: 7px 8px; border: 2px solid var(--temu-dark); border-radius: 8px; font: inherit; font-weight: bold; background: #fff; }
+    .cycle-options { display: flex; flex-wrap: wrap; gap: 10px; font-size: .76rem; font-weight: bold; margin-top: 8px; }
+    .cycle-options label { display: inline-flex; align-items: center; gap: 4px; }
+    .session-live-meta { display: none; margin: 8px auto 0; max-width: 360px; padding: 7px 10px; border: 1px dashed #777; border-radius: 8px; font-size: .78rem; background: #fffaf5; }
+    .session-live-meta.visible { display: block; }
+    .note-modal-backdrop { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(0,0,0,.58); z-index: 1200; }
+    .note-modal-backdrop.open { display: flex; }
+    #templateSaveModal { z-index: 1202; }
+    .note-modal { width: min(440px, 100%); background: #fff; border: 3px solid var(--temu-dark); border-radius: 16px; box-shadow: 6px 6px 0 var(--temu-orange); padding: 20px; }
+    .note-modal h3 { color: var(--temu-red); margin-bottom: 8px; }
+    .note-modal p { font-size: .85rem; color: #555; margin-bottom: 12px; }
+    .note-modal input { width: 100%; padding: 10px; }
+    .note-modal-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+    .btn-break {
+      background: #0dcaf0;
+      color: #052c65;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      box-shadow: 2px 2px 0 var(--temu-dark);
+      margin-top: 8px;
+    }
+
+    .status-toast {
+      margin-top: 12px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: bold;
+      text-align: center;
+      background: #ffe9e9;
+      border: 2px solid var(--temu-red);
+      color: var(--temu-red);
+      display: none;
+    }
+
+    .status-toast.show { display: block; }
+    .status-toast.success { background: #e9ffe9; border-color: #198754; color: #146c43; }
+
+    /* 4x3 Plot Grid */
+    .plot-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      background: #d7f5c4;
+      border: 3px solid #4a7c2c;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 520px) {
+      .plot-grid { gap: 6px; padding: 8px; }
+      .timer-readout { font-size: 2.5rem; }
+    }
+
+    .plot-cell {
+      aspect-ratio: 1 / 1;
+      background: #b8e994;
+      border: 2px dashed #6ab04c;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      user-select: none;
+      padding: 4px;
+    }
+
+    .plot-cell .tree-emoji.size-tiny { font-size: 1.4rem; }
+    .plot-cell .tree-emoji.size-standard { font-size: 2rem; }
+    .plot-cell .tree-emoji.size-vip { font-size: 2.65rem; filter: drop-shadow(0 0 4px gold); }
+
+    .size-badge {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      font-size: 0.55rem;
+      font-weight: 900;
+      padding: 1px 4px;
+      border-radius: 4px;
+      border: 1px solid var(--temu-dark);
+      background: #fff;
+    }
+
+    .size-badge.vip { background: var(--temu-yellow); color: var(--temu-red); }
+
+    .plot-cell .cell-label {
+      font-size: 0.6rem;
+      font-weight: bold;
+      color: #2d5717;
+      margin-top: 2px;
+      text-align: center;
+      line-height: 1;
+      max-width: 95%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .plot-pagination {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+      font-weight: bold;
+    }
+
+    .plot-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: #555;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-small {
+      background: #fff;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      box-shadow: 2px 2px 0 var(--temu-dark);
+    }
+
+    /* Analytics & History */
+    .full-width { grid-column: 1 / -1; }
+
+    .two-col-sub {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 20px;
+      grid-column: 1 / -1;
+    }
+
+    @media (max-width: 880px) {
+      .two-col-sub { grid-template-columns: 1fr; }
+    }
+
+    .bar-row { margin-bottom: 10px; }
+    .bar-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: bold;
+      margin-bottom: 3px;
+    }
+
+    .bar-track {
+      height: 14px;
+      background: #eee;
+      border: 2px solid var(--temu-dark);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--temu-orange), var(--temu-red));
+      transition: width 0.3s ease;
+    }
+
+    .history-list {
+      max-height: 210px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-right: 4px;
+    }
+
+    .history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border: 2px solid var(--temu-dark);
+      border-radius: 10px;
+      background: #fffaf5;
+      font-size: 0.82rem;
+    }
+
+    .history-item.withered { background: #fff0f0; border-color: var(--temu-red); }
+    .history-note { display: block; margin-top: 4px; color: #555; font-size: 0.76rem; font-style: italic; overflow-wrap: anywhere; }
+    .session-note-box { margin: 0 0 10px; padding: 10px; border: 2px dashed var(--temu-orange); border-radius: 10px; background: #fff9e6; }
+    .session-note-box[hidden] { display: none; }
+    .session-note-box label { display: block; font-size: 0.82rem; font-weight: 900; margin-bottom: 6px; }
+    .note-entry-row { display: flex; gap: 6px; }
+    .note-entry-row input { flex: 1; min-width: 0; }
+    .note-hint { color: #666; font-size: 0.7rem; margin-top: 5px; }
+    .viewer-ticker { font-size: 0.72rem; color: #777; margin: -8px 0 10px; font-style: italic; }
+    .weekly-summary { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+    .weekly-stat { flex: 1; min-width: 110px; padding: 9px; border: 2px solid var(--temu-dark); border-radius: 10px; background: #fffaf5; }
+    .weekly-stat strong { display: block; color: var(--temu-red); font-size: 1.05rem; }
+    .weekly-stat span { font-size: 0.72rem; color: #666; font-weight: bold; }
+    .week-strip { display: grid; grid-template-columns: repeat(7, 1fr); gap: 7px; }
+    .week-day { text-align: center; padding: 8px 3px; border: 2px solid #bbb; border-radius: 9px; background: #fff; font-size: 0.72rem; }
+    .week-day.hit { background: #e4f7d5; border-color: #4a7c2c; }
+    .week-day.today { outline: 2px solid var(--temu-orange); outline-offset: 1px; }
+    .week-day strong { display: block; font-size: 0.78rem; }
+    .shop-review { width: 100%; margin-top: 4px; padding: 6px; border-radius: 7px; background: #fff3cd; font-size: 0.68rem; color: #664d03; line-height: 1.3; }
+    .shop-review .review-stars { display: block; letter-spacing: 1px; }
+
+    /* Shop */
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+      gap: 12px;
+    }
+
+    .shop-item {
+      border: 2px solid var(--temu-dark);
+      border-radius: 12px;
+      padding: 12px;
+      background: #fffaf5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+    }
+
+    .shop-item.selected {
+      background: #fff3cd;
+      border-color: var(--temu-red);
+      box-shadow: 0 0 0 2px var(--temu-yellow);
+    }
+
+    .shop-emoji { font-size: 2.4rem; }
+    .shop-name { font-weight: 900; font-size: 0.9rem; }
+    .shop-desc { font-size: 0.74rem; color: #666; min-height: 2.2em; }
+    .shop-price { font-size: 0.8rem; font-weight: 900; color: var(--temu-red); }
+
+    .shop-btn {
+      width: 100%;
+      padding: 6px 8px;
+      font-size: 0.8rem;
+      background: var(--temu-orange);
+      color: #fff;
+      box-shadow: 2px 2px 0 var(--temu-dark);
+    }
+
+    .shop-btn.owned { background: #fff; color: var(--temu-dark); }
+    .shop-btn.equipped { background: #198754; color: #fff; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: #fff;
+      border: 4px solid var(--temu-red);
+      border-radius: 16px;
+      max-width: 420px;
+      width: 100%;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 8px 8px 0 var(--temu-dark);
+    }
+
+    .modal-box h3 { color: var(--temu-red); font-size: 1.25rem; margin-bottom: 10px; }
+    .modal-box p { font-size: 0.92rem; margin-bottom: 16px; line-height: 1.4; }
+    .modal-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+
+    /* Spin Wheel */
+    .wheel-container {
+      position: relative;
+      width: 210px;
+      height: 210px;
+      margin: 0 auto 14px;
+    }
+
+    .wheel-pointer {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1.5rem;
+      z-index: 2;
+    }
+
+    .wheel-disc {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 5px solid var(--temu-dark);
+      background: conic-gradient(
+        #ff5000 0deg 60deg,
+        #ffe600 60deg 120deg,
+        #e60012 120deg 180deg,
+        #ff9900 180deg 240deg,
+        #ffe600 240deg 300deg,
+        #ff5000 300deg 360deg
+      );
+      transition: transform 2.4s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      color: var(--temu-dark);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .wheel-center {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #fff;
+      border: 3px solid var(--temu-dark);
+      display: grid;
+      place-items: center;
+      font-size: 0.75rem;
+      font-weight: 900;
+    }
+
+
+    /* V8 analytics, receipts, timeline, and strict-mode controls */
+    .strict-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      align-items: center;
+      margin: 10px 0 4px;
+      padding: 9px 10px;
+      border: 1px dashed #999;
+      border-radius: 10px;
+      background: #fffaf5;
+      font-size: 0.76rem;
+    }
+    .strict-options strong { color: var(--temu-red); }
+    .strict-options label { display: inline-flex; align-items: center; gap: 5px; }
+    .strict-options input { accent-color: var(--temu-orange); }
+    .strict-options small { flex-basis: 100%; color: #666; }
+
+    .analytics-period-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin: 8px 0 12px;
+    }
+    .analytics-period-card, .analytics-detail-card, .achievement-card {
+      background: #fffaf5;
+      border: 2px solid #222;
+      border-radius: 12px;
+      padding: 12px;
+      min-width: 0;
+      box-shadow: 2px 2px 0 #ffb184;
+    }
+    .analytics-period-card strong, .analytics-detail-card strong {
+      display: block;
+      color: var(--temu-red);
+      font-size: 1.15rem;
+      overflow-wrap: anywhere;
+    }
+    .analytics-period-card span, .analytics-detail-card span {
+      display: block;
+      color: #555;
+      font-size: 0.74rem;
+      font-weight: 800;
+      margin-top: 3px;
+    }
+    .analytics-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .analytics-detail-card { padding: 10px; }
+    .analytics-detail-card strong { font-size: 0.98rem; }
+    .sparkline-wrap {
+      margin-top: 12px;
+      padding: 10px;
+      border: 1px dashed #aaa;
+      border-radius: 10px;
+      background: #fff;
+    }
+    .sparkline-wrap p { font-weight: 900; font-size: 0.8rem; margin-bottom: 5px; }
+    #focusSparkline { width: 100%; height: 58px; display: block; }
+    .analytics-footnote { color: #777; font-size: 0.7rem; margin-top: 7px; }
+
+    .period-controls, .history-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0 0 12px;
+    }
+    .period-btn, .history-tool-btn {
+      padding: 5px 9px;
+      background: #fff;
+      font-size: 0.73rem;
+      border-radius: 8px;
+    }
+    .period-btn.active, .history-tool-btn.active {
+      background: var(--temu-yellow);
+      border-color: var(--temu-red);
+      color: var(--temu-red);
+    }
+    .history-tools { justify-content: flex-end; }
+
+    .timeline-group {
+      position: relative;
+      margin: 0 0 14px 8px;
+      padding: 0 0 2px 18px;
+      border-left: 3px solid #ffb184;
+    }
+    .timeline-date {
+      position: relative;
+      color: var(--temu-red);
+      font-weight: 900;
+      font-size: 0.86rem;
+      margin: 0 0 8px;
+    }
+    .timeline-date::before {
+      content: "";
+      position: absolute;
+      left: -26px;
+      top: 3px;
+      width: 12px;
+      height: 12px;
+      background: var(--temu-yellow);
+      border: 2px solid var(--temu-dark);
+      border-radius: 50%;
+    }
+    .timeline-session { margin-bottom: 8px; }
+    .receipt-meta-extra { display: block; color: #777; font-size: 0.68rem; margin-top: 4px; overflow-wrap: anywhere; }
+    .receipt-empty { color: #777; font-size: 0.85rem; }
+
+    .achievement-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 9px;
+    }
+    .achievement-card { text-align: center; padding: 11px 8px; }
+    .achievement-card.locked { filter: grayscale(1); opacity: 0.62; box-shadow: none; }
+    .achievement-icon { font-size: 1.65rem; margin-bottom: 4px; }
+    .achievement-name { font-weight: 900; font-size: 0.78rem; }
+    .achievement-desc { font-size: 0.68rem; color: #666; margin-top: 4px; }
+    .achievement-date { font-size: 0.64rem; color: #198754; margin-top: 5px; font-weight: 800; }
+
+    .plot-footer-actions { display:flex; gap:6px; flex-wrap:wrap; }
+
+    @media (max-width: 760px) {
+      .analytics-period-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .analytics-detail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .achievement-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+
+    /* V10 study suite */
+    .study-suite-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .study-panel { border:2px solid #222; border-radius:12px; padding:12px; background:#fffaf5; min-width:0; }
+    .study-panel h3 { color:var(--temu-red); font-size:.95rem; margin-bottom:8px; }
+    .study-row { display:flex; gap:7px; flex-wrap:wrap; align-items:center; margin:7px 0; }
+    .study-row input, .study-row select { min-width:0; flex:1; }
+    .study-list { display:flex; flex-direction:column; gap:7px; margin-top:8px; }
+    .study-item { border:1px solid #bbb; border-radius:9px; padding:8px; background:#fff; display:flex; justify-content:space-between; gap:8px; align-items:center; font-size:.8rem; }
+    .study-item small { display:block; color:#666; margin-top:3px; }
+    .study-item button { padding:4px 7px; font-size:.7rem; }
+    .study-metric { font-weight:900; color:var(--temu-red); }
+    .task-current { margin:8px 0; padding:9px; background:#fff9e6; border:2px dashed var(--temu-orange); border-radius:9px; font-size:.82rem; }
+    .review-card { display:block; }
+    .review-card .review-note { margin:7px 0; padding:8px; background:#fff9e6; border-radius:7px; }
+    .break-recall { margin-top:9px; padding:9px; background:#fff9e6; border:1px dashed var(--temu-orange); border-radius:9px; }
+    .break-recall textarea { width:100%; min-height:54px; padding:7px; border:1px solid #999; border-radius:7px; font:inherit; }
+    .ambient-controls { display:flex; gap:7px; align-items:center; flex-wrap:wrap; margin-top:8px; font-size:.78rem; }
+    .ambient-controls select { padding:5px; border:2px solid #222; border-radius:7px; }
+    .ambient-controls input { width:100px; }
+    .hour-bars { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:4px; align-items:end; height:84px; margin-top:8px; }
+    .hour-bar { background:#ff8b4d; border:1px solid #222; border-radius:4px 4px 0 0; min-height:3px; position:relative; }
+    .hour-bar span { position:absolute; bottom:-17px; left:50%; transform:translateX(-50%); font-size:.58rem; color:#666; }
+    .goal-chip { padding:6px 8px; border:1px solid #bbb; border-radius:8px; background:#fff; font-size:.76rem; }
+    @media(max-width:760px){ .study-suite-grid{grid-template-columns:1fr;} }
+
+    @media print {
+      @page { margin: 10mm; }
+      body { background: #fff !important; padding: 0 !important; color: #111 !important; }
+      body > * { display: none !important; }
+      body > main.main-grid { display: block !important; margin: 0 !important; padding: 0 !important; max-width: none !important; }
+      .main-grid > * { display: none !important; }
+      .main-grid > .two-col-sub { display: block !important; }
+      .main-grid > .two-col-sub > * { display: none !important; }
+      .main-grid > .two-col-sub > .receipt-card { display: block !important; border: 1px dashed #222 !important; box-shadow: none !important; border-radius: 0 !important; padding: 12px !important; }
+      .receipt-card h2 { color: #111 !important; font-family: monospace; }
+      .receipt-card .card-badge, .receipt-card .session-note-box, .receipt-card .history-tools { display: none !important; }
+      .receipt-card .history-list { max-height: none !important; overflow: visible !important; }
+      .receipt-card .history-item { break-inside: avoid; border-bottom: 1px dashed #777 !important; border-radius: 0 !important; font-family: monospace; }
+      .receipt-card .history-item strong { color: #111 !important; }
+      .receipt-card .timeline-group { border-left: 1px dashed #777 !important; }
+      .receipt-card .timeline-date { color: #111 !important; }
+      .receipt-card .timeline-date::before { background: #fff !important; border-color: #111 !important; }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="flash-banner" id="flashBanner" aria-live="polite">
+    <span id="flashBannerCopy">⚡ FLASH SALE: 99% OFF FOCUS! FREE SHIPPING ON PIXEL TREES*</span> <span class="tag" id="flashBannerTag">ONLY 1 LEFT!</span>
+  </div>
+
+  <header>
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">🌲</div>
+      <div>
+        <h1>TEMU FOREST</h1>
+        <p>Why pay $3.99 for focus when you can get it for 99% OFF?</p>
+      </div>
+    </div>
+    <div class="header-controls">
+      <button class="btn-pill btn-spin-open" id="openSpinBtn" aria-label="Open Daily Spin">🎡 Daily Spin</button>
+      <button class="btn-pill" id="strictToggleBtn" aria-label="Toggle Strict Mode">🛡️ Strict Mode: ON</button>
+      <button class="btn-pill" id="audioToggleBtn" aria-label="Toggle Ambient Audio">🌧️ Ambient: OFF</button>
+      <div class="ambient-controls"><select id="ambientTypeSelect" aria-label="Ambient sound"><option value="rain">Rain</option><option value="brown">Brown noise</option><option value="cafe">Café</option><option value="forest">Forest</option></select><label for="ambientVolumeInput">Vol</label><input id="ambientVolumeInput" type="range" min="0" max="0.25" step="0.01" value="0.08" /></div>
+      <div class="wallet-bar">
+        <span>🪙 Coins:</span>
+        <span class="coin-count" id="coinCount">0</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="goal-banner">
+    <div>
+      <strong style="color:var(--temu-red);">🔥 Streak: <span id="streakCount">0</span> days</strong>
+    </div>
+    <div class="goal-progress-wrap">
+      <div class="goal-text">
+        <span>🎯 Daily Goal</span>
+        <span id="goalProgressText">0m / 60m</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill" id="goalBarFill" style="width:0%"></div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;">
+      <label for="dailyGoalInput" style="font-size:0.78rem;font-weight:bold;">Goal (m):</label>
+      <input type="number" id="dailyGoalInput" min="5" max="480" value="60" style="width:58px;" />
+      <button class="btn-small" id="saveGoalBtn">Set</button>
+    </div>
+  </div>
+
+  <div class="goal-banner" id="deadlineBanner" style="display:none;justify-content:flex-start;">
+    <strong id="deadlineBannerText">📅 Upcoming deadline</strong>
+  </div>
+
+  <main class="main-grid">
+    <!-- Timer Card -->
+    <section class="card">
+      <div class="card-badge">🔥 HOT DEAL</div>
+      <h2>⏱️ Knockoff Focus Timer</h2>
+
+      <div class="timer-type-toggle">
+        <button class="timer-type-btn active" data-type="countdown">⏳ Countdown</button>
+        <button class="timer-type-btn" data-type="stopwatch">⏱️ Stopwatch (Count-Up)</button>
+      </div>
+      <div class="strict-options" aria-label="Strict Mode v2 options">
+        <strong>Strict Mode v2</strong>
+        <label><input type="checkbox" id="strictBlurCheckInput" checked /> Blur check</label>
+        <label><input type="checkbox" id="strictFullscreenInput" /> Require fullscreen</label>
+        <small>Only enforced when Strict Mode is ON. Blur gets a 3-second grace period; fullscreen is optional.</small>
+      </div>
+
+      <div class="stage-box">
+        <div class="plant-display" id="plantDisplay">🌰</div>
+        <div class="stage-label" id="stageLabel">Ready to plant: Pixel Shrub</div>
+        <div class="timer-readout" id="timerReadout">00:10</div>
+        <div id="breakContainer" style="display:none;">
+          <button class="btn-break" id="startBreakBtn">☕ Start 5m Break (Free Sample)</button>
+          <button class="btn-danger" id="skipBreakBtn" style="display:none; margin-left:6px;">✖ Skip Break</button>
+          <div class="break-recall" id="breakRecallBox" style="display:none;">
+            <strong>🧠 Tiny recall check</strong>
+            <p style="font-size:.75rem;margin:4px 0;">Without looking at your notes: what is one thing you remember?</p>
+            <textarea id="breakRecallInput" maxlength="300" placeholder="One idea I can recall..."></textarea>
+            <button class="btn-small" id="saveBreakRecallBtn" style="margin-top:5px;">Save recall to session</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="countdownControls">
+        <div class="mode-buttons" id="modeButtons">
+          <button class="btn-mode active" data-seconds="10">📦 Express (10s)</button>
+          <button class="btn-mode" data-seconds="900">⏱️ 15m (Tiny)</button>
+          <button class="btn-mode" data-seconds="1500">⏱️ 25m (Std)</button>
+          <button class="btn-mode" data-seconds="2700">👑 45m (VIP Giant)</button>
+        </div>
+        <div class="inline-custom-row">
+          <label for="customMinutesInput" style="font-size:0.8rem;font-weight:bold;">Custom (1–180m):</label>
+          <input type="number" id="customMinutesInput" min="1" max="180" value="30" style="width:65px;" />
+          <button class="btn-small" id="setCustomMinutesBtn">Set</button>
+        </div>
+      </div>
+
+      <div class="tag-section-label">🏷️ Subject Tag:</div>
+      <div class="tag-buttons" id="tagButtons"></div>
+      <div class="inline-custom-row">
+        <input type="text" id="newTagInput" placeholder="New tag..." maxlength="18" style="width:120px;" aria-label="New subject tag" />
+        <button class="btn-small" id="addTagBtn">+ Add Tag</button>
+      </div>
+
+      <div class="inline-custom-row" style="margin:8px 0;">
+        <label for="taskNameInput" style="font-size:.8rem;font-weight:bold;">📚 Task:</label>
+        <input type="text" id="taskNameInput" maxlength="100" placeholder="e.g. Review cranial nerves I–VI" style="flex:1;min-width:130px;" />
+      </div>
+      <div class="inline-custom-row" style="margin:6px 0;">
+        <label for="currentTaskSelect" style="font-size:.8rem;font-weight:bold;">Saved task:</label>
+        <select id="currentTaskSelect" style="flex:1;min-width:130px;"><option value="">No task selected</option></select>
+      </div>
+      <div class="study-tools">
+        <select id="templateSelect" aria-label="Session template"></select>
+        <button class="btn-small" id="applyTemplateBtn">Apply</button>
+      </div>
+      <div class="inline-custom-row" style="justify-content:flex-end; margin-top:-2px;">
+        <button class="btn-small" id="saveTemplateBtn">＋ Save current as template</button>
+      </div>
+      <div class="cycle-options">
+        <label><input type="checkbox" id="autoBreakInput" /> Auto-start break</label>
+        <label><input type="checkbox" id="autoNextFocusInput" /> Auto-start next focus</label>
+        <span id="cycleCountLabel">Cycles today: 0 / 4</span>
+      </div>
+      <p class="note-hint">Pause time is excluded from rewards. In Strict Mode, each pause costs 1 coin (when available) and counts as a distraction.</p>
+
+      <div class="action-buttons">
+        <button class="btn-primary" id="startBtn">🌱 Plant & Focus</button>
+        <button class="btn-pause" id="pauseResumeBtn" style="display:none;">⏸ Pause</button>
+        <button class="btn-distract" id="distractionBtn" style="display:none;">🚨 Got distracted</button>
+        <button class="btn-finish" id="finishStopwatchBtn" style="display:none;">✅ Finish & Plant</button>
+        <button class="btn-danger" id="giveUpBtn" disabled>🏳️ Give Up</button>
+      </div>
+      <div class="session-live-meta" id="sessionLiveMeta" aria-live="polite">Focused: 00:00 · Paused: 00:00 · Distractions: 0</div>
+      <div class="shortcut-hint">Tip: Press <strong>Space</strong> to start focusing</div>
+
+      <div class="status-toast" id="statusToast" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- 4x3 Plot Card -->
+    <section class="card">
+      <div class="card-badge">4x3 LANDFILL</div>
+      <h2>🏡 Your Discount Plot (4×3)</h2>
+      <p class="viewer-ticker" id="viewerTicker">👀 47 totally fictional people are viewing this plot.</p>
+      <div class="plot-pagination">
+        <button class="btn-small" id="prevPageBtn" aria-label="Previous plot page">◀ Prev</button>
+        <span id="pageIndicator">Page 1 / 1</span>
+        <button class="btn-small" id="nextPageBtn" aria-label="Next plot page">Next ▶</button>
+      </div>
+      <div class="plot-grid" id="plotGrid"></div>
+      <div class="plot-footer">
+        <span id="plotStats">0 trees planted</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn-small" id="exportBtn">📤 Export JSON</button>
+          <button class="btn-small" id="exportPlotPngBtn">🖼️ Plot PNG</button>
+          <button class="btn-small" id="importBtn">📥 Import JSON</button>
+          <input type="file" id="importFileInput" accept=".json" style="display:none;" />
+          <button class="btn-small" id="clearPlotBtn">🗑️ Clear Plot</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- V10 Study Suite -->
+    <section class="card full-width" id="studySuiteCard">
+      <div class="card-badge">📚 STUDY MODE</div>
+      <h2>🧠 Study Desk — Tasks, Reviews & Deadlines</h2>
+      <div class="study-suite-grid">
+        <div class="study-panel">
+          <h3>✅ Task list</h3>
+          <div class="study-row">
+            <input id="newTaskInput" type="text" maxlength="100" placeholder="Add a concrete task..." />
+            <button class="btn-small" id="addTaskBtn">+ Add</button>
+          </div>
+          <div class="study-list" id="taskList"></div>
+        </div>
+        <div class="study-panel">
+          <h3>📅 Exam & assignment deadlines</h3>
+          <div class="study-row">
+            <input id="deadlineLabelInput" type="text" maxlength="70" placeholder="e.g. Anatomy practical" />
+            <input id="deadlineDateInput" type="date" />
+            <button class="btn-small" id="addDeadlineBtn">+ Add</button>
+          </div>
+          <div class="study-list" id="deadlineList"></div>
+        </div>
+        <div class="study-panel">
+          <h3>🎯 Subject-specific daily goals</h3>
+          <div id="tagGoalsList" class="study-list"></div>
+        </div>
+        <div class="study-panel">
+          <h3>📚 Due for review</h3>
+          <p style="font-size:.75rem;color:#666;">Try recalling the idea before revealing your note. Review intervals: 1 → 3 → 7 → 14 → 30 days.</p>
+          <div class="study-list" id="reviewQueue"></div>
+        </div>
+        <div class="study-panel">
+          <h3>📈 Weekly focus target</h3>
+          <div class="study-row"><label for="weeklyGoalInput">Minutes per week</label><input id="weeklyGoalInput" type="number" min="30" max="3000" step="30" style="max-width:100px;" /><button class="btn-small" id="saveWeeklyGoalBtn">Set</button></div>
+          <div id="weeklyGoalProgress" class="goal-chip"></div>
+        </div>
+        <div class="study-panel">
+          <h3>🕒 When do you focus?</h3>
+          <div id="timeOfDayInsight" style="font-size:.82rem;"></div>
+          <div class="hour-bars" id="hourBars" aria-label="Focus time by hour"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Weekly Stats -->
+    <section class="card full-width">
+      <div class="card-badge">📅 WEEKLY REPORT</div>
+      <h2>📊 This Week's Extremely Official Statistics</h2>
+      <div class="weekly-summary" id="weeklySummary"></div>
+      <div class="week-strip" id="weekStrip" aria-label="Daily focus totals for this week"></div>
+    </section>
+
+    <!-- V8: Unified time-dimension analytics -->
+    <section class="card full-width">
+      <div class="card-badge">🧮 LOCAL RECEIPTS</div>
+      <h2>⏳ Focus Time Across Every Dimension</h2>
+      <div class="analytics-period-grid" id="timeStatsGrid"></div>
+      <div class="analytics-detail-grid" id="analyticsDetailGrid"></div>
+      <div class="sparkline-wrap">
+        <p>📉 Last 7 days (local time)</p>
+        <svg id="focusSparkline" viewBox="0 0 420 58" role="img" aria-label="Focus time over the last seven days"></svg>
+      </div>
+      <p class="analytics-footnote">Computed locally from your saved session history and plot. Focus duration includes both planted and withered sessions. The history log currently retains up to 200 sessions.</p>
+    </section>
+
+    <!-- V8: Local parody achievements -->
+    <section class="card full-width">
+      <div class="card-badge">🏅 FAKE PRESTIGE</div>
+      <h2>🏆 Extremely Unofficial Achievements</h2>
+      <div class="achievement-grid" id="achievementGrid"></div>
+    </section>
+
+    <!-- Time Breakdown & History -->
+    <div class="two-col-sub">
+      <section class="card">
+        <div class="card-badge">📊 ANALYTICS</div>
+        <h2>📈 Time Breakdown by Tag</h2>
+        <div class="period-controls" id="tagPeriodControls" aria-label="Tag breakdown time range">
+          <button class="period-btn active" data-period="week">This week</button>
+          <button class="period-btn" data-period="month">This month</button>
+          <button class="period-btn" data-period="all">All-time</button>
+        </div>
+        <div id="breakdownChart"></div>
+      </section>
+
+      <section class="card receipt-card">
+        <div class="card-badge">🧾 RECEIPTS</div>
+        <h2>📜 Focus History Log</h2>
+        <div class="history-tools" id="historyTools">
+          <button class="history-tool-btn active" id="historyListViewBtn">☰ List</button>
+          <button class="history-tool-btn" id="historyTimelineViewBtn">│ Timeline</button>
+          <button class="history-tool-btn" id="exportCsvBtn">📄 CSV</button>
+          <button class="history-tool-btn" id="printReceiptsBtn">🖨️ Print receipt</button>
+        </div>
+        <div class="history-list" id="historyList"></div>
+      </section>
+    </div>
+
+    <!-- Tacky Coin Shop -->
+    <section class="card full-width">
+      <div class="card-badge">💸 99% OFF</div>
+      <h2>🛒 Tacky Coin Shop (Questionable Quality)</h2>
+      <div class="shop-grid" id="shopGrid"></div>
+    </section>
+  </main>
+
+  <!-- Study reflection prompt -->
+  <div class="note-modal-backdrop" id="sessionNoteModal" role="dialog" aria-modal="true" aria-labelledby="sessionNoteTitle">
+    <div class="note-modal">
+      <h3 id="sessionNoteTitle">✅ Delivered! What did you study?</h3>
+      <p>Add a short note to make this session searchable as a study receipt.</p>
+      <input type="text" id="sessionNoteInput" maxlength="160" placeholder="e.g. Reviewed cranial nerves I–VI..." />
+      <div class="note-modal-actions">
+        <button class="btn-danger" id="skipSessionNoteBtn">Skip</button>
+        <button class="btn-primary" id="saveSessionNoteBtn">Save Note</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- In-app template naming dialog (avoids browser prompt restrictions). -->
+  <div class="note-modal-backdrop" id="templateSaveModal" role="dialog" aria-modal="true" aria-labelledby="templateSaveTitle">
+    <div class="note-modal">
+      <h3 id="templateSaveTitle">📦 Save your setup as a template</h3>
+      <p>Your current duration, subject, tree, Strict Mode, break, and ambience settings will be saved on this device.</p>
+      <label for="templateNameInput" style="display:block;font-size:.82rem;font-weight:800;margin-bottom:6px;">Template name</label>
+      <input type="text" id="templateNameInput" maxlength="40" autocomplete="off" placeholder="e.g. Anatomy review · 25m" />
+      <p id="templateSaveError" role="status" style="display:none;color:#b00020;margin:8px 0 0;"></p>
+      <div class="note-modal-actions">
+        <button class="btn-danger" id="cancelTemplateSaveBtn" type="button">Cancel</button>
+        <button class="btn-primary" id="confirmTemplateSaveBtn" type="button">Save Template</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Two-step Guilt-Trip Modal -->
+  <div class="modal-backdrop" id="giveUpModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <h3 id="modalTitle">😢 Wait! Don't Abandon Me!</h3>
+      <p id="modalBody"></p>
+      <div class="modal-actions">
+        <button class="btn-primary" id="modalCancelBtn">Keep Focusing</button>
+        <button class="btn-danger" id="modalConfirmBtn">Yes, Give Up</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Daily Spin Modal -->
+  <div class="modal-backdrop" id="spinModal" role="dialog" aria-modal="true" aria-label="Daily Spin Wheel">
+    <div class="modal-box">
+      <h3>🎡 99% OFF Daily Spin!</h3>
+      <p id="spinStatusText">Spin once per day for 5–50 bonus Temu Coins!</p>
+      <div class="wheel-container">
+        <div class="wheel-pointer">🔻</div>
+        <div class="wheel-disc" id="wheelDisc">
+          <div class="wheel-center">SPIN!</div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-primary" id="spinNowBtn">🎲 SPIN NOW!</button>
+        <button class="btn-danger" id="closeSpinBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "temu_forest_save_v5";
+    const DEFAULT_TAGS = ["Study", "Reading", "Assignments", "Cramming"];
+
+    const SHOP_TREES = [
+      { id: "pixel_shrub", name: "Pixel Shrub", emoji: "🌿", price: 0, desc: "100% authentic generic bush. Slightly blurry." },
+      { id: "plastic_cactus", name: "Plastic Cactus", emoji: "🌵", price: 10, desc: "Never needs water! Smells faintly of vinyl." },
+      { id: "inflatable_palm", name: "Inflatable Palm", emoji: "🌴", price: 25, desc: "Air pump sold separately. May deflate." },
+      { id: "cardboard_pine", name: "Cardboard Pine", emoji: "🌲", price: 40, desc: "Flat-packed! Do not leave in rain." },
+      { id: "led_bonsai", name: "LED Bonsai", emoji: "🪴", price: 60, desc: "3 AA batteries not included. Very bright." },
+      { id: "mystery_seed", name: "Mystery Seed", emoji: "🍄", price: 100, desc: "99% dirt, 1% questionable fungus." }
+    ];
+
+    const DEAD_TWIG = { id: "dead_twig", name: "Dead Twig", emoji: "🪵" };
+    const SHOP_REVIEWS = [
+      '“Arrived 3 weeks late, but it is technically a cactus.” — Anonymous',
+      '“Smells like a new car. I do not own a car.” — User_8842',
+      '“It was dirt. I was surprised. 10/10.” — Definitely Real Buyer',
+      '“The tree is flat. My expectations are flatter.” — Verified-ish Customer',
+      '“Would purchase again if I had more imaginary money.” — Guest'
+    ];
+    const FLASH_MESSAGES = [
+      { copy: "⚡ FLASH SALE: 99% OFF FOCUS! FREE SHIPPING ON PIXEL TREES*", tag: "ONLY 1 LEFT!" },
+      { copy: "🔥 HOT DEAL: DEAD TWIGS ARE TRENDING AGAIN!", tag: "WOW!" },
+      { copy: "💀 LIMITED TIME: GUILT FREE (TERMS AND CONDITIONS APPLY)", tag: "T&C APPLY" },
+      { copy: "🎡 SPIN NOW OR CONTINUE LIVING A NORMAL LIFE!", tag: "SPIN!" },
+      { copy: "📦 YOUR FOCUS HAS BEEN DISPATCHED TO AN UNKNOWN WAREHOUSE!", tag: "TRACKING N/A" }
+    ];
+
+    function getLocalDateKey(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, "0");
+      const d = String(date.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function getTodayStr() {
+      return getLocalDateKey(new Date());
+    }
+
+    function getYesterdayStr() {
+      const d = new Date();
+      d.setDate(d.getDate() - 1);
+      return getLocalDateKey(d);
+    }
+
+    function normalizeIso(value) {
+      if (typeof value !== "string" || !value.trim()) return "";
+      const parsed = Date.parse(value);
+      return Number.isFinite(parsed) ? new Date(parsed).toISOString() : "";
+    }
+
+    const DEFAULT_TEMPLATES = [
+      { id: "math_25", name: "Math problems · 25m", seconds: 1500, tag: "Study", tree: "pixel_shrub", strict: true },
+      { id: "flashcards_10", name: "Flashcard drill · 10m", seconds: 600, tag: "Study", tree: "pixel_shrub", strict: false },
+      { id: "reading_45", name: "Reading · 45m", seconds: 2700, tag: "Reading", tree: "pixel_shrub", strict: true },
+      { id: "deep_work_50", name: "🌳 Deep Work Block · 50m", seconds: 3000, tag: "Study", tree: "pixel_shrub", strict: true, fullscreen: true, autoBreak: true, autoNextFocus: false, breakSeconds: 600, ambient: true }
+    ];
+
+    const defaultState = {
+      version: 10,
+      coins: 0,
+      ownedTrees: ["pixel_shrub"],
+      selectedTree: "pixel_shrub",
+      tags: [...DEFAULT_TAGS],
+      selectedTag: "Study",
+      plot: [],
+      timeByTag: { Study: 0, Reading: 0, Assignments: 0, Cramming: 0 },
+      history: [],
+      dailyGoalMin: 60,
+      todayDate: getTodayStr(),
+      todayFocusSec: 0,
+      streakDays: 0,
+      lastStreakDate: "",
+      lastSpinDate: "",
+      spinStreakDays: 0,
+      unlockedAchievements: {},
+      strictMode: true,
+      strictBlurCheck: true,
+      strictFullscreen: false,
+      templates: DEFAULT_TEMPLATES.map(t => ({ ...t })),
+      autoStartBreak: false,
+      autoStartNextFocus: false,
+      nextBreakSeconds: 300,
+      cycleDate: getTodayStr(),
+      cycleCountToday: 0,
+      tasks: [],
+      deadlines: [],
+      tagGoals: {},
+      weeklyGoalMin: 300,
+      ambientType: "rain",
+      ambientVolume: 0.08
+    };
+
+    function makeSafeId() { return `tf-${Date.now().toString(36)}-${Math.random().toString(36).slice(2,10)}`; }
+
+    function sanitizeState(p) {
+      if (!p || typeof p !== "object" || Array.isArray(p)) return null;
+      const rawTags = Array.isArray(p.tags)
+        ? p.tags.filter(t => typeof t === "string" && t.trim().length > 0).map(t => t.trim().slice(0, 18))
+        : [...DEFAULT_TAGS];
+      const finalTags = [];
+      const seenTagNames = new Set();
+      for (const tag of rawTags) {
+        const normalized = tag.toLowerCase();
+        if (!seenTagNames.has(normalized)) {
+          seenTagNames.add(normalized);
+          finalTags.push(tag);
+        }
+      }
+      if (!finalTags.length) finalTags.push(...DEFAULT_TAGS);
+
+      const validTreeIds = new Set(SHOP_TREES.map(t => t.id));
+      const ownedSet = new Set(
+        Array.isArray(p.ownedTrees)
+          ? p.ownedTrees.filter(id => typeof id === "string" && validTreeIds.has(id))
+          : []
+      );
+      ownedSet.add("pixel_shrub");
+      const ownedTrees = [...ownedSet];
+      const selectedTree = typeof p.selectedTree === "string" && ownedSet.has(p.selectedTree)
+        ? p.selectedTree
+        : "pixel_shrub";
+
+      const today = getTodayStr();
+      const yesterday = getYesterdayStr();
+      const isSameDay = p.todayDate === today;
+      const lastStreak = typeof p.lastStreakDate === "string" ? p.lastStreakDate : "";
+      const streakAlive = lastStreak === today || lastStreak === yesterday;
+
+      const cleanPlot = Array.isArray(p.plot)
+        ? p.plot.filter(c => c && typeof c.name === "string" && typeof c.emoji === "string").slice(-120).map(c => ({
+            emoji: c.emoji.slice(0, 4),
+            name: c.name.slice(0, 30),
+            sizeTier: ["tiny", "standard", "vip"].includes(c.sizeTier) ? c.sizeTier : "tiny",
+            sizeLabel: typeof c.sizeLabel === "string" ? c.sizeLabel.slice(0, 12) : "TINY",
+            note: typeof c.note === "string" ? c.note.slice(0, 160) : "",
+            timestamp: Number.isFinite(c.timestamp) && c.timestamp > 0 ? c.timestamp : null
+          }))
+        : [];
+
+      const cleanHistory = Array.isArray(p.history)
+        ? p.history.slice(0, 200).filter(h => h && typeof h.treeName === "string").map(h => ({
+            date: String(h.date || "").slice(0, 30),
+            durationSec: Number.isFinite(h.durationSec) && h.durationSec >= 0 ? h.durationSec : 0,
+            tag: String(h.tag || "Study").slice(0, 18),
+            treeName: String(h.treeName).slice(0, 30),
+            emoji: String(h.emoji || "🌿").slice(0, 4),
+            status: h.status === "withered" ? "withered" : "completed",
+            sizeLabel: String(h.sizeLabel || "TINY").slice(0, 12),
+            note: typeof h.note === "string" ? h.note.slice(0, 300) : "",
+            taskName: typeof h.taskName === "string" ? h.taskName.slice(0, 100) : "",
+            reviewAt: Number.isFinite(h.reviewAt) && h.reviewAt > 0 ? h.reviewAt : null,
+            reviewStage: Number.isFinite(h.reviewStage) ? Math.max(0, Math.min(4, Math.floor(h.reviewStage))) : 0,
+            timestamp: Number.isFinite(h.timestamp) && h.timestamp > 0 ? h.timestamp : null,
+            startedAt: Number.isFinite(h.startedAt) && h.startedAt > 0 ? h.startedAt : (Date.parse(h.startedAt || "") || null),
+            endedAt: Number.isFinite(h.endedAt) && h.endedAt > 0 ? h.endedAt : (Date.parse(h.endedAt || "") || (Number.isFinite(h.timestamp) ? h.timestamp : null)),
+            sessionId: typeof h.sessionId === "string" ? h.sessionId.slice(0, 80) : "",
+            wasStrict: typeof h.wasStrict === "boolean" ? h.wasStrict : null,
+            focusedSec: Number.isFinite(h.focusedSec) && h.focusedSec >= 0 ? Math.floor(h.focusedSec) : (Number.isFinite(h.durationSec) ? Math.floor(h.durationSec) : 0),
+            pausedSec: Number.isFinite(h.pausedSec) && h.pausedSec >= 0 ? Math.floor(h.pausedSec) : 0,
+            distractions: Number.isFinite(h.distractions) && h.distractions >= 0 ? Math.floor(h.distractions) : 0,
+            focusScore: Number.isFinite(h.focusScore) ? Math.max(0, Math.min(100, Math.floor(h.focusScore))) : null
+          }))
+        : [];
+
+      const achievementIds = ["first_dead_twig", "landfill_owner", "vip_giant", "spin_addict", "strict_survivor"];
+      const cleanAchievements = {};
+      if (p.unlockedAchievements && typeof p.unlockedAchievements === "object" && !Array.isArray(p.unlockedAchievements)) {
+        for (const id of achievementIds) {
+          const stamp = normalizeIso(p.unlockedAchievements[id]);
+          if (stamp) cleanAchievements[id] = stamp;
+        }
+      }
+
+      const cleanTimeByTag = Object.fromEntries(finalTags.map(tag => [tag, 0]));
+      if (p.timeByTag && typeof p.timeByTag === "object" && !Array.isArray(p.timeByTag)) {
+        const importedTimes = Object.entries(p.timeByTag);
+        for (const tag of finalTags) {
+          const matchingEntry = importedTimes.find(([key]) => key.toLowerCase() === tag.toLowerCase());
+          const value = matchingEntry ? matchingEntry[1] : 0;
+          if (Number.isFinite(value) && value >= 0) {
+            cleanTimeByTag[tag] = Math.min(value, 100000000);
+          }
+        }
+      }
+
+      return {
+        version: 10,
+        coins: Number.isFinite(p.coins) && p.coins >= 0 ? Math.floor(p.coins) : 0,
+        ownedTrees,
+        selectedTree,
+        tags: finalTags,
+        selectedTag: typeof p.selectedTag === "string"
+          ? (finalTags.find(tag => tag.toLowerCase() === p.selectedTag.toLowerCase()) || finalTags[0])
+          : finalTags[0],
+        plot: cleanPlot,
+        timeByTag: cleanTimeByTag,
+        history: cleanHistory,
+        dailyGoalMin: Number.isFinite(p.dailyGoalMin) ? Math.max(5, Math.min(480, Math.floor(p.dailyGoalMin))) : 60,
+        todayDate: today,
+        todayFocusSec: isSameDay && Number.isFinite(p.todayFocusSec) && p.todayFocusSec >= 0 ? p.todayFocusSec : 0,
+        streakDays: streakAlive && Number.isFinite(p.streakDays) && p.streakDays >= 0 ? Math.floor(p.streakDays) : 0,
+        lastStreakDate: streakAlive ? lastStreak : "",
+        lastSpinDate: typeof p.lastSpinDate === "string" ? p.lastSpinDate : "",
+        spinStreakDays: Number.isFinite(p.spinStreakDays) && p.spinStreakDays >= 0 ? Math.min(366, Math.floor(p.spinStreakDays)) : 0,
+        unlockedAchievements: cleanAchievements,
+        strictMode: typeof p.strictMode === "boolean" ? p.strictMode : true,
+        strictBlurCheck: typeof p.strictBlurCheck === "boolean" ? p.strictBlurCheck : true,
+        strictFullscreen: typeof p.strictFullscreen === "boolean" ? p.strictFullscreen : false,
+        templates: Array.isArray(p.templates) && p.templates.length ? p.templates.filter(t => t && typeof t.name === "string" && typeof t.tag === "string" && Number.isFinite(t.seconds) && t.seconds >= 10).slice(0, 30).map(t => ({
+          id: typeof t.id === "string" ? t.id.slice(0, 80) : `template-${Math.random().toString(36).slice(2, 10)}`,
+          name: t.name.slice(0, 40), seconds: Math.max(10, Math.min(10800, Math.floor(t.seconds))),
+          tag: finalTags.find(x => x.toLowerCase() === t.tag.toLowerCase()) || finalTags[0],
+          tree: ownedSet.has(t.tree) ? t.tree : "pixel_shrub",
+          strict: !!t.strict, fullscreen: !!t.fullscreen, autoBreak: !!t.autoBreak, autoNextFocus: !!t.autoNextFocus,
+          breakSeconds: Number.isFinite(t.breakSeconds) ? Math.max(60, Math.min(1800, Math.floor(t.breakSeconds))) : 300,
+          ambient: !!t.ambient, taskName: typeof t.taskName === "string" ? t.taskName.slice(0,100) : ""
+        })) : DEFAULT_TEMPLATES.map(t => ({ ...t })),
+        autoStartBreak: typeof p.autoStartBreak === "boolean" ? p.autoStartBreak : false,
+        autoStartNextFocus: typeof p.autoStartNextFocus === "boolean" ? p.autoStartNextFocus : false,
+        nextBreakSeconds: Number.isFinite(p.nextBreakSeconds) ? Math.max(60, Math.min(1800, Math.floor(p.nextBreakSeconds))) : 300,
+        cycleDate: p.cycleDate === today ? today : today,
+        cycleCountToday: p.cycleDate === today && Number.isFinite(p.cycleCountToday) ? Math.max(0, Math.min(100, Math.floor(p.cycleCountToday))) : 0,
+        tasks: Array.isArray(p.tasks) ? p.tasks.slice(0, 200).filter(t => t && typeof t.text === "string").map(t => ({ id: String(t.id || makeSafeId()).slice(0,80), tag: finalTags.find(x => x.toLowerCase() === String(t.tag || finalTags[0]).toLowerCase()) || finalTags[0], text: t.text.slice(0,100), done: !!t.done, sessionId: typeof t.sessionId === "string" ? t.sessionId.slice(0,80) : "" })) : [],
+        deadlines: Array.isArray(p.deadlines) ? p.deadlines.slice(0,50).filter(d => d && typeof d.label === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d.date || "")).map(d => ({ id: String(d.id || makeSafeId()).slice(0,80), label: d.label.slice(0,70), date: d.date })) : [],
+        tagGoals: p.tagGoals && typeof p.tagGoals === "object" && !Array.isArray(p.tagGoals) ? Object.fromEntries(finalTags.map(tag => { const entry = Object.entries(p.tagGoals).find(([k]) => k.toLowerCase() === tag.toLowerCase()); const val = entry ? entry[1] : 0; return [tag, Number.isFinite(val) ? Math.max(0, Math.min(480, Math.floor(val))) : 0]; })) : {},
+        weeklyGoalMin: Number.isFinite(p.weeklyGoalMin) ? Math.max(30, Math.min(3000, Math.floor(p.weeklyGoalMin))) : 300,
+        ambientType: ["rain","brown","cafe","forest"].includes(p.ambientType) ? p.ambientType : "rain",
+        ambientVolume: Number.isFinite(p.ambientVolume) ? Math.max(0, Math.min(0.25, p.ambientVolume)) : 0.08
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("temu_forest_save_v4");
+        if (!raw) return structuredClone(defaultState);
+        return sanitizeState(JSON.parse(raw)) || structuredClone(defaultState);
+      } catch {
+        return structuredClone(defaultState);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        return true;
+      } catch {
+        showToast("⚠️ Failed to save progress (storage full or blocked).", false);
+        return false;
+      }
+    }
+
+    let state = loadState();
+    let timerType = "countdown";
+    let selectedDuration = 10;
+    try {
+      const savedTimerPrefs = JSON.parse(localStorage.getItem("temu_forest_timer_prefs") || "null");
+      if (savedTimerPrefs && ["countdown", "stopwatch"].includes(savedTimerPrefs.timerType)) timerType = savedTimerPrefs.timerType;
+      if (savedTimerPrefs && Number.isFinite(savedTimerPrefs.selectedDuration)) selectedDuration = Math.max(10, Math.min(10800, Math.floor(savedTimerPrefs.selectedDuration)));
+    } catch {}
+    function saveTimerPrefs() {
+      try { localStorage.setItem("temu_forest_timer_prefs", JSON.stringify({ timerType, selectedDuration })); } catch {}
+    }
+    let remainingSeconds = selectedDuration;
+    let elapsedSeconds = 0;
+    let timerInterval = null;
+    let timerStartedAt = 0;
+    let timerEndsAt = 0;
+    let isRunning = false;
+    let isPaused = false;
+    let giveUpStep = 1;
+    let focusTimerAccumulatedMs = 0;
+    let focusResumeAtMs = 0;
+    let pendingAutoBreakDuration = 300;
+    let autoBreakPending = false;
+    let breakWasAutomatic = false;
+    let distractionEpisodeLogged = false;
+    let currentPage = 0;
+    let wheelRotation = 0;
+    let prevTimerTypeBeforeBreak = "countdown";
+    let visibilityTimer = null;
+    let blurTimer = null;
+    let fullscreenTimer = null;
+    let fullscreenEnteredByApp = false;
+    let activeSession = null;
+    let activeTagPeriod = "week";
+    let historyView = "list";
+    let spinInProgress = false;
+    let pendingNoteTarget = null;
+
+    let audioCtx = null;
+    let noiseNode = null;
+    let noiseFilterNode = null;
+    let noiseGainNode = null;
+    let isAudioPlaying = false;
+
+    const coinCountEl = document.getElementById("coinCount");
+    const openSpinBtn = document.getElementById("openSpinBtn");
+    const strictToggleBtn = document.getElementById("strictToggleBtn");
+    const audioToggleBtn = document.getElementById("audioToggleBtn");
+    const streakCountEl = document.getElementById("streakCount");
+    const goalProgressTextEl = document.getElementById("goalProgressText");
+    const goalBarFillEl = document.getElementById("goalBarFill");
+    const dailyGoalInput = document.getElementById("dailyGoalInput");
+    const saveGoalBtn = document.getElementById("saveGoalBtn");
+    const deadlineBannerEl = document.getElementById("deadlineBanner");
+    const deadlineBannerTextEl = document.getElementById("deadlineBannerText");
+    const taskNameInputEl = document.getElementById("taskNameInput");
+    const currentTaskSelectEl = document.getElementById("currentTaskSelect");
+    const newTaskInputEl = document.getElementById("newTaskInput");
+    const addTaskBtn = document.getElementById("addTaskBtn");
+    const taskListEl = document.getElementById("taskList");
+    const deadlineLabelInputEl = document.getElementById("deadlineLabelInput");
+    const deadlineDateInputEl = document.getElementById("deadlineDateInput");
+    const addDeadlineBtn = document.getElementById("addDeadlineBtn");
+    const deadlineListEl = document.getElementById("deadlineList");
+    const tagGoalsListEl = document.getElementById("tagGoalsList");
+    const reviewQueueEl = document.getElementById("reviewQueue");
+    const weeklyGoalInputEl = document.getElementById("weeklyGoalInput");
+    const saveWeeklyGoalBtn = document.getElementById("saveWeeklyGoalBtn");
+    const weeklyGoalProgressEl = document.getElementById("weeklyGoalProgress");
+    const timeOfDayInsightEl = document.getElementById("timeOfDayInsight");
+    const hourBarsEl = document.getElementById("hourBars");
+    const ambientTypeSelectEl = document.getElementById("ambientTypeSelect");
+    const ambientVolumeInputEl = document.getElementById("ambientVolumeInput");
+    const breakRecallBoxEl = document.getElementById("breakRecallBox");
+    const breakRecallInputEl = document.getElementById("breakRecallInput");
+    const saveBreakRecallBtn = document.getElementById("saveBreakRecallBtn");
+
+    const plantDisplayEl = document.getElementById("plantDisplay");
+    const stageLabelEl = document.getElementById("stageLabel");
+    const timerReadoutEl = document.getElementById("timerReadout");
+    const countdownControlsEl = document.getElementById("countdownControls");
+    const modeButtonsEl = document.getElementById("modeButtons");
+    const customMinutesInput = document.getElementById("customMinutesInput");
+    const setCustomMinutesBtn = document.getElementById("setCustomMinutesBtn");
+    const tagButtonsEl = document.getElementById("tagButtons");
+    const newTagInput = document.getElementById("newTagInput");
+    const addTagBtn = document.getElementById("addTagBtn");
+    const startBtn = document.getElementById("startBtn");
+    const finishStopwatchBtn = document.getElementById("finishStopwatchBtn");
+    const pauseResumeBtn = document.getElementById("pauseResumeBtn");
+    const distractionBtn = document.getElementById("distractionBtn");
+    const sessionLiveMetaEl = document.getElementById("sessionLiveMeta");
+    const templateSelect = document.getElementById("templateSelect");
+    const applyTemplateBtn = document.getElementById("applyTemplateBtn");
+    const saveTemplateBtn = document.getElementById("saveTemplateBtn");
+    const templateSaveModalEl = document.getElementById("templateSaveModal");
+    const templateNameInputEl = document.getElementById("templateNameInput");
+    const templateSaveErrorEl = document.getElementById("templateSaveError");
+    const cancelTemplateSaveBtn = document.getElementById("cancelTemplateSaveBtn");
+    const confirmTemplateSaveBtn = document.getElementById("confirmTemplateSaveBtn");
+    const autoBreakInput = document.getElementById("autoBreakInput");
+    const autoNextFocusInput = document.getElementById("autoNextFocusInput");
+    const cycleCountLabel = document.getElementById("cycleCountLabel");
+    const giveUpBtn = document.getElementById("giveUpBtn");
+    const statusToastEl = document.getElementById("statusToast");
+    const breakContainerEl = document.getElementById("breakContainer");
+    const startBreakBtn = document.getElementById("startBreakBtn");
+    const skipBreakBtn = document.getElementById("skipBreakBtn");
+
+    const plotGridEl = document.getElementById("plotGrid");
+    const plotStatsEl = document.getElementById("plotStats");
+    const prevPageBtn = document.getElementById("prevPageBtn");
+    const nextPageBtn = document.getElementById("nextPageBtn");
+    const pageIndicatorEl = document.getElementById("pageIndicator");
+    const clearPlotBtn = document.getElementById("clearPlotBtn");
+    const exportBtn = document.getElementById("exportBtn");
+    const importBtn = document.getElementById("importBtn");
+    const importFileInput = document.getElementById("importFileInput");
+    const breakdownChartEl = document.getElementById("breakdownChart");
+    const historyListEl = document.getElementById("historyList");
+    const timeStatsGridEl = document.getElementById("timeStatsGrid");
+    const analyticsDetailGridEl = document.getElementById("analyticsDetailGrid");
+    const focusSparklineEl = document.getElementById("focusSparkline");
+    const achievementGridEl = document.getElementById("achievementGrid");
+    const tagPeriodControlsEl = document.getElementById("tagPeriodControls");
+    const strictBlurCheckInput = document.getElementById("strictBlurCheckInput");
+    const strictFullscreenInput = document.getElementById("strictFullscreenInput");
+    const historyListViewBtn = document.getElementById("historyListViewBtn");
+    const historyTimelineViewBtn = document.getElementById("historyTimelineViewBtn");
+    const exportCsvBtn = document.getElementById("exportCsvBtn");
+    const printReceiptsBtn = document.getElementById("printReceiptsBtn");
+    const exportPlotPngBtn = document.getElementById("exportPlotPngBtn");
+    const shopGridEl = document.getElementById("shopGrid");
+    const weeklySummaryEl = document.getElementById("weeklySummary");
+    const weekStripEl = document.getElementById("weekStrip");
+    const sessionNoteModalEl = document.getElementById("sessionNoteModal");
+    const sessionNoteInputEl = document.getElementById("sessionNoteInput");
+    const saveSessionNoteBtn = document.getElementById("saveSessionNoteBtn");
+    const skipSessionNoteBtn = document.getElementById("skipSessionNoteBtn");
+    const flashBannerCopyEl = document.getElementById("flashBannerCopy");
+    const flashBannerTagEl = document.getElementById("flashBannerTag");
+    const viewerTickerEl = document.getElementById("viewerTicker");
+
+    const giveUpModal = document.getElementById("giveUpModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBody = document.getElementById("modalBody");
+    const modalCancelBtn = document.getElementById("modalCancelBtn");
+    const modalConfirmBtn = document.getElementById("modalConfirmBtn");
+
+    const spinModal = document.getElementById("spinModal");
+    const spinStatusText = document.getElementById("spinStatusText");
+    const wheelDisc = document.getElementById("wheelDisc");
+    const spinNowBtn = document.getElementById("spinNowBtn");
+    const closeSpinBtn = document.getElementById("closeSpinBtn");
+
+    function getTreeById(id) {
+      return SHOP_TREES.find(t => t.id === id) || SHOP_TREES[0];
+    }
+
+    function formatTime(secs) {
+      const m = Math.floor(secs / 60);
+      const s = secs % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function formatDurationShort(secs) {
+      if (secs < 60) return `${secs}s`;
+      const m = Math.floor(secs / 60);
+      const s = secs % 60;
+      return s > 0 ? `${m}m ${s}s` : `${m}m`;
+    }
+
+    function getSizeTier(durationSec) {
+      if (durationSec >= 45 * 60) return { key: "vip", label: "VIP GIANT" };
+      if (durationSec >= 20 * 60) return { key: "standard", label: "STD" };
+      return { key: "tiny", label: "TINY" };
+    }
+
+    function showToast(msg, isSuccess = false) {
+      statusToastEl.textContent = msg;
+      statusToastEl.className = "status-toast show" + (isSuccess ? " success" : "");
+    }
+
+    function hideToast() { statusToastEl.className = "status-toast"; }
+
+    function ensureAudioCtx() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+    }
+
+    function playSfx(type) {
+      try {
+        ensureAudioCtx();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === "plant") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(330, now);
+          osc.frequency.exponentialRampToValueAtTime(520, now + 0.12);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+          osc.start(now);
+          osc.stop(now + 0.16);
+        } else if (type === "buy") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(660, now);
+          osc.frequency.setValueAtTime(880, now + 0.08);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now);
+          osc.stop(now + 0.23);
+        } else if (type === "wither") {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.exponentialRampToValueAtTime(90, now + 0.35);
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+          osc.start(now);
+          osc.stop(now + 0.38);
+        }
+      } catch {}
+    }
+
+    function playCompletionChime() {
+      try {
+        ensureAudioCtx();
+        const now = audioCtx.currentTime;
+        [523.25, 659.25, 783.99].forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq, now + i * 0.12);
+          gain.gain.setValueAtTime(0.14, now + i * 0.12);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.12 + 0.35);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + i * 0.12);
+          osc.stop(now + i * 0.12 + 0.36);
+        });
+      } catch {}
+    }
+
+    function sendBrowserNotification(title, body) {
+      if ("Notification" in window && Notification.permission === "granted") {
+        new Notification(title, { body });
+      }
+    }
+
+    function toggleRainAudio() {
+      ensureAudioCtx();
+      if (isAudioPlaying) {
+        try { if (noiseNode) noiseNode.stop(); } catch {}
+        [noiseNode, noiseFilterNode, noiseGainNode].forEach(node => { try { node?.disconnect(); } catch {} });
+        noiseNode = noiseFilterNode = noiseGainNode = null;
+        isAudioPlaying = false;
+        audioToggleBtn.textContent = "🌧️ Ambient: OFF";
+        audioToggleBtn.classList.remove("active");
+        return;
+      }
+      const type = ambientTypeSelectEl.value || state.ambientType || "rain";
+      const configs = { rain: { cutoff: 750, gain: 0.08, kind: "white" }, brown: { cutoff: 300, gain: 0.10, kind: "brown" }, cafe: { cutoff: 1800, gain: 0.06, kind: "pink" }, forest: { cutoff: 1200, gain: 0.05, kind: "pink" } };
+      const config = configs[type] || configs.rain;
+      const length = audioCtx.sampleRate * 3;
+      const buffer = audioCtx.createBuffer(1, length, audioCtx.sampleRate);
+      const data = buffer.getChannelData(0);
+      let brown = 0, pinkB0 = 0, pinkB1 = 0, pinkB2 = 0, pinkB3 = 0, pinkB4 = 0, pinkB5 = 0, pinkB6 = 0;
+      for (let i = 0; i < length; i++) {
+        const white = Math.random() * 2 - 1;
+        let sample = white;
+        if (config.kind === "brown") { brown = (brown + 0.02 * white) / 1.02; sample = brown * 3.5; }
+        else if (config.kind === "pink") { pinkB0 = 0.99886*pinkB0 + white*0.0555179; pinkB1=0.99332*pinkB1+white*0.0750759; pinkB2=0.969*pinkB2+white*0.153852; pinkB3=0.8665*pinkB3+white*0.3104856; pinkB4=0.55*pinkB4+white*0.5329522; pinkB5=-0.7616*pinkB5-white*0.016898; sample=(pinkB0+pinkB1+pinkB2+pinkB3+pinkB4+pinkB5+pinkB6+white*0.5362)*0.11; pinkB6=white*0.115926; }
+        data[i] = Math.max(-1, Math.min(1, sample));
+      }
+      const source = audioCtx.createBufferSource(); source.buffer = buffer; source.loop = true;
+      const filter = audioCtx.createBiquadFilter(); filter.type = "lowpass"; filter.frequency.value = config.cutoff;
+      const gain = audioCtx.createGain(); const chosenVolume = Number(ambientVolumeInputEl.value); gain.gain.value = Number.isFinite(chosenVolume) ? Math.max(0, Math.min(0.25, chosenVolume)) : config.gain;
+      source.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination); source.start();
+      noiseNode = source; noiseFilterNode = filter; noiseGainNode = gain; isAudioPlaying = true;
+      audioToggleBtn.textContent = `🎧 ${type[0].toUpperCase()+type.slice(1)}: ON`; audioToggleBtn.classList.add("active");
+    }
+
+    function updatePlantStage() {
+      if (timerType === "break") {
+        plantDisplayEl.classList.remove("growing");
+        plantDisplayEl.textContent = "☕";
+        stageLabelEl.textContent = remainingSeconds > 300 ? "15-Minute Long Break! Stretch & hydrate." : "5-Minute Break! Stretch & hydrate.";
+        return;
+      }
+      const tree = getTreeById(isRunning && activeSession?.treeId ? activeSession.treeId : state.selectedTree);
+      if (!isRunning) {
+        plantDisplayEl.classList.remove("growing");
+        plantDisplayEl.textContent = "🌰";
+        stageLabelEl.textContent = `Ready to plant: ${tree.name} [${state.selectedTag}]`;
+        return;
+      }
+      if (isPaused) {
+        plantDisplayEl.classList.remove("growing");
+        stageLabelEl.textContent = "Paused. The plant is waiting for you.";
+        return;
+      }
+      plantDisplayEl.classList.add("growing");
+      const progress = timerType === "countdown"
+        ? 1 - remainingSeconds / selectedDuration
+        : Math.min(1, elapsedSeconds / 1500);
+
+      if (progress < 0.34) {
+        plantDisplayEl.textContent = "🌰";
+        stageLabelEl.textContent = "Stage 1/3: Suspicious Seed...";
+      } else if (progress < 0.75) {
+        plantDisplayEl.textContent = "🌱";
+        stageLabelEl.textContent = state.strictMode
+          ? "Stage 2/3: Sprouting (Strict ON: switching tabs fails!)"
+          : "Stage 2/3: Sprouting (Strict OFF: tab switching allowed)";
+      } else {
+        plantDisplayEl.textContent = tree.emoji;
+        stageLabelEl.textContent = `Stage 3/3: Growing ${tree.name}!`;
+      }
+    }
+
+    function plantInPlot(item, sizeTier) {
+      state.plot.push({
+        emoji: item.emoji,
+        name: item.name,
+        sizeTier: sizeTier.key,
+        sizeLabel: sizeTier.label,
+        note: "",
+        timestamp: Date.now()
+      });
+      currentPage = Math.max(0, Math.ceil(state.plot.length / 12) - 1);
+      saveState();
+      renderPlot();
+    }
+
+    function makeSessionId() {
+      try {
+        if (window.crypto && typeof window.crypto.randomUUID === "function") return window.crypto.randomUUID();
+      } catch {}
+      return `tf-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
+    }
+
+    function getFocusedDuration(item) {
+      return Number.isFinite(item.focusedSec) ? Math.max(0, item.focusedSec) : Math.max(0, Number(item.durationSec) || 0);
+    }
+
+    function getHistoryTimestamp(item) {
+      if (Number.isFinite(item.endedAt) && item.endedAt > 0) return item.endedAt;
+      if (Number.isFinite(item.timestamp) && item.timestamp > 0) return item.timestamp;
+      if (typeof item.endedAt === "string") {
+        const parsedEnd = Date.parse(item.endedAt);
+        if (Number.isFinite(parsedEnd)) return parsedEnd;
+      }
+      const parsed = Date.parse(item.date || "");
+      return Number.isFinite(parsed) ? parsed : null;
+    }
+
+    function getPeriodStart(period, now = new Date()) {
+      const start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      if (period === "week") {
+        start.setDate(start.getDate() - ((start.getDay() + 6) % 7));
+      } else if (period === "month") {
+        start.setDate(1);
+      } else if (period === "all") {
+        return new Date(0);
+      }
+      return start;
+    }
+
+    function getEntriesForPeriod(period, { completedOnly = false } = {}) {
+      const now = Date.now();
+      const start = getPeriodStart(period, new Date(now)).getTime();
+      return state.history.filter(item => {
+        if (completedOnly && item.status !== "completed") return false;
+        if (period === "all") return true;
+        const stamp = getHistoryTimestamp(item);
+        return stamp !== null && stamp >= start && stamp <= now;
+      });
+    }
+
+    function logHistory(tree, durationSec, status, sizeTier, sessionDetails) {
+      const endedMs = Number.isFinite(sessionDetails?.endedAtMs) ? sessionDetails.endedAtMs : Date.now();
+      const startedMs = Number.isFinite(sessionDetails?.startedAtMs)
+        ? sessionDetails.startedAtMs
+        : endedMs - Math.max(0, durationSec) * 1000;
+      const focusedSec = Number.isFinite(sessionDetails?.focusedSec) ? sessionDetails.focusedSec : durationSec;
+      const pausedSec = Number.isFinite(sessionDetails?.pausedSec) ? sessionDetails.pausedSec : 0;
+      const distractions = Number.isFinite(sessionDetails?.distractions) ? sessionDetails.distractions : 0;
+      const focusScore = durationSec > 0
+        ? Math.max(0, Math.min(100, Math.round(100 * (focusedSec / durationSec) * Math.max(0, 1 - distractions * 0.05))))
+        : 0;
+      state.history.unshift({
+        date: new Date(endedMs).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }),
+        timestamp: endedMs,
+        startedAt: startedMs,
+        endedAt: endedMs,
+        sessionId: sessionDetails?.sessionId || makeSessionId(),
+        wasStrict: typeof sessionDetails?.wasStrict === "boolean" ? sessionDetails.wasStrict : null,
+        durationSec: Math.max(0, Math.floor(durationSec)),
+        focusedSec: Math.max(0, Math.floor(focusedSec)),
+        pausedSec: Math.max(0, Math.floor(pausedSec)),
+        distractions: Math.max(0, Math.floor(distractions)),
+        focusScore,
+        tag: sessionDetails?.tag || state.selectedTag,
+        treeName: tree.name,
+        emoji: tree.emoji,
+        status,
+        sizeLabel: sizeTier.label,
+        note: "",
+        taskName: sessionDetails?.taskName || "",
+        reviewAt: null,
+        reviewStage: 0
+      });
+      if (state.history.length > 200) state.history.pop();
+      saveState();
+      renderHistory();
+      return state.history[0];
+    }
+
+    function getCurrentFocusedMs(now = Date.now()) {
+      if (!activeSession) return 0;
+      const live = isRunning && !isPaused && timerType !== "break" && focusResumeAtMs
+        ? Math.max(0, now - focusResumeAtMs) : 0;
+      return Math.max(0, focusTimerAccumulatedMs + live);
+    }
+
+    function getSessionSnapshot(now = Date.now()) {
+      if (!activeSession) return null;
+      const focusedMs = getCurrentFocusedMs(now);
+      const startedMs = activeSession.startedAtMs;
+      const pausedMs = Math.max(0, activeSession.pausedMs || 0) + (isPaused && activeSession.pausedAtMs ? Math.max(0, now - activeSession.pausedAtMs) : 0);
+      return {
+        ...activeSession,
+        endedAtMs: now,
+        elapsedSec: Math.max(0, Math.floor((now - startedMs) / 1000)),
+        focusedSec: Math.max(0, Math.floor(focusedMs / 1000)),
+        pausedSec: Math.max(0, Math.floor(pausedMs / 1000)),
+        distractions: Math.max(0, Number(activeSession.distractions) || 0)
+      };
+    }
+
+    function updateLiveSessionMeta() {
+      if (!activeSession || timerType === "break") {
+        sessionLiveMetaEl.classList.remove("visible");
+        return;
+      }
+      const snapshot = getSessionSnapshot();
+      sessionLiveMetaEl.textContent = `${isPaused ? "⏸ PAUSED · " : ""}Focused: ${formatTime(snapshot.focusedSec)} · Paused: ${formatTime(snapshot.pausedSec)} · Distractions: ${snapshot.distractions}`;
+      sessionLiveMetaEl.classList.add("visible");
+    }
+
+    function renderTemplates() {
+      templateSelect.innerHTML = "";
+      state.templates.forEach((template, index) => {
+        const option = document.createElement("option");
+        option.value = template.id;
+        option.textContent = template.name;
+        templateSelect.appendChild(option);
+      });
+      autoBreakInput.checked = !!state.autoStartBreak;
+      autoNextFocusInput.checked = !!state.autoStartNextFocus;
+      cycleCountLabel.textContent = `Cycles today: ${state.cycleCountToday} / 4`;
+    }
+
+    function applyTemplate(template) {
+      if (!template || isRunning) return;
+      selectedDuration = Math.max(10, Math.min(10800, Math.floor(template.seconds)));
+      timerType = "countdown";
+      state.selectedTag = state.tags.find(tag => tag.toLowerCase() === String(template.tag).toLowerCase()) || state.tags[0];
+      if (state.ownedTrees.includes(template.tree)) state.selectedTree = template.tree;
+      if (typeof template.strict === "boolean") state.strictMode = template.strict;
+      if (typeof template.fullscreen === "boolean") state.strictFullscreen = template.fullscreen;
+      if (typeof template.autoBreak === "boolean") state.autoStartBreak = template.autoBreak;
+      if (typeof template.autoNextFocus === "boolean") state.autoStartNextFocus = template.autoNextFocus;
+      if (Number.isFinite(template.breakSeconds)) state.nextBreakSeconds = Math.max(60, Math.min(1800, template.breakSeconds));
+      if (typeof template.taskName === "string") taskNameInputEl.value = template.taskName;
+      if (template.ambient && !isAudioPlaying) { try { toggleRainAudio(); } catch {} }
+      saveTimerPrefs();
+      renderTemplates();
+      renderTags();
+      renderStrictToggle();
+      countdownControlsEl.style.display = "block";
+      document.querySelectorAll(".timer-type-btn").forEach(b => b.classList.toggle("active", b.dataset.type === timerType));
+      document.querySelectorAll(".btn-mode").forEach(b => b.classList.toggle("active", Number(b.dataset.seconds) === selectedDuration));
+      if (![10, 900, 1500, 2700].includes(selectedDuration)) customMinutesInput.value = Math.max(1, Math.round(selectedDuration / 60));
+      resetReadout();
+      updatePlantStage();
+      saveState();
+      showToast(`📦 Template applied: ${template.name}${template.id === "deep_work_50" ? " · Strict + fullscreen + rain + 10m break" : ""}`, true);
+    }
+
+    function openTemplateSaveModal() {
+      if (isRunning || isPaused) return;
+      templateSaveErrorEl.style.display = "none";
+      templateSaveErrorEl.textContent = "";
+      templateNameInputEl.value = `${state.selectedTag} · ${Math.round(selectedDuration / 60)}m`;
+      templateSaveModalEl.classList.add("open");
+      setTimeout(() => {
+        templateNameInputEl.focus();
+        templateNameInputEl.select();
+      }, 0);
+    }
+
+    function closeTemplateSaveModal() {
+      templateSaveModalEl.classList.remove("open");
+      saveTemplateBtn.focus();
+    }
+
+    function saveCurrentTemplate() {
+      if (isRunning || isPaused) return;
+      const name = templateNameInputEl.value.trim();
+      if (!name) {
+        templateSaveErrorEl.textContent = "Please enter a template name.";
+        templateSaveErrorEl.style.display = "block";
+        templateNameInputEl.focus();
+        return;
+      }
+      const template = {
+        id: makeSessionId(), name: name.slice(0, 40), seconds: selectedDuration,
+        tag: state.selectedTag, tree: state.selectedTree, strict: !!state.strictMode,
+        fullscreen: !!state.strictFullscreen, autoBreak: !!autoBreakInput.checked,
+        autoNextFocus: !!autoNextFocusInput.checked,
+        breakSeconds: state.nextBreakSeconds || 300, ambient: !!isAudioPlaying,
+        taskName: taskNameInputEl.value.trim().slice(0,100)
+      };
+      if (!Array.isArray(state.templates)) state.templates = [];
+      state.templates.push(template);
+      state.templates = state.templates.slice(-30);
+      if (!saveState()) {
+        templateSaveErrorEl.textContent = "Could not save to this browser's local storage. Check browser storage permissions or available space, then try again.";
+        templateSaveErrorEl.style.display = "block";
+        return;
+      }
+      renderTemplates();
+      templateSelect.value = template.id;
+      closeTemplateSaveModal();
+      showToast("📦 Template saved locally on this device.", true);
+    }
+
+    function finishSessionNote(save) {
+      if (save && pendingNoteTarget && state.history.includes(pendingNoteTarget)) {
+        pendingNoteTarget.note = sessionNoteInputEl.value.trim().slice(0, 300);
+        if (pendingNoteTarget.note) { pendingNoteTarget.reviewStage = 0; pendingNoteTarget.reviewAt = Date.now() + 86400000; }
+        saveState();
+        renderHistory();
+        renderStudySuite();
+      }
+      pendingNoteTarget = null;
+      sessionNoteInputEl.value = "";
+      sessionNoteModalEl.classList.remove("open");
+      if (save) showToast("📝 Session receipt updated.", true);
+      renderStudySuite();
+      if (autoBreakPending) {
+        autoBreakPending = false;
+        setTimeout(() => {
+          if (!isRunning) {
+            startBreakTimer(pendingAutoBreakDuration, true);
+            state.nextBreakSeconds = 300;
+            saveState();
+          }
+        }, 250);
+      }
+    }
+
+    function stopTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      if (visibilityTimer !== null) { clearTimeout(visibilityTimer); visibilityTimer = null; }
+      if (blurTimer !== null) { clearTimeout(blurTimer); blurTimer = null; }
+      if (fullscreenTimer !== null) { clearTimeout(fullscreenTimer); fullscreenTimer = null; }
+      if (fullscreenEnteredByApp) {
+        fullscreenEnteredByApp = false;
+        if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+      }
+      timerStartedAt = 0;
+      timerEndsAt = 0;
+      focusResumeAtMs = 0;
+      isRunning = false;
+      isPaused = false;
+      startBtn.disabled = false;
+      startBtn.style.display = "inline-block";
+      pauseResumeBtn.style.display = "none";
+      distractionBtn.style.display = "none";
+      sessionLiveMetaEl.classList.remove("visible");
+      pauseResumeBtn.textContent = "⏸ Pause";
+      giveUpBtn.disabled = true;
+      strictToggleBtn.disabled = false;
+      strictBlurCheckInput.disabled = false;
+      strictFullscreenInput.disabled = false;
+      finishStopwatchBtn.style.display = "none";
+      startBreakBtn.style.display = "inline-block";
+      skipBreakBtn.style.display = "none";
+      document.querySelectorAll(".btn-mode, .btn-tag, .timer-type-btn, #setCustomMinutesBtn, #addTagBtn").forEach(b => (b.disabled = false));
+      templateSelect.disabled = false;
+      taskNameInputEl.disabled = false;
+      currentTaskSelectEl.disabled = false;
+      applyTemplateBtn.disabled = false;
+      saveTemplateBtn.disabled = false;
+    }
+
+    function failFocus(reason) {
+      if (!isRunning || timerType === "break") return;
+      const snapshot = getSessionSnapshot();
+      const focusedSec = snapshot?.focusedSec || 0;
+      const durationSec = snapshot?.elapsedSec || focusedSec;
+      stopTimer();
+      playSfx("wither");
+      plantDisplayEl.classList.remove("growing");
+      plantDisplayEl.textContent = DEAD_TWIG.emoji;
+      stageLabelEl.textContent = `Withered after ${formatDurationShort(focusedSec)}!`;
+      const tinyTier = getSizeTier(0);
+      plantInPlot(DEAD_TWIG, tinyTier);
+      logHistory(DEAD_TWIG, durationSec, "withered", tinyTier, snapshot);
+      activeSession = null;
+      focusTimerAccumulatedMs = 0;
+      checkAchievements();
+      renderAchievements();
+      renderAnalytics();
+      showToast(`💀 ${reason} You lasted ${formatDurationShort(focusedSec)}.`, false);
+      timerReadoutEl.textContent = formatTime(focusedSec);
+    }
+
+    function completeFocus() {
+      const snapshot = getSessionSnapshot();
+      if (!snapshot) return;
+      const focusedSec = snapshot.focusedSec;
+      const elapsedSec = snapshot.elapsedSec;
+      const tree = getTreeById(snapshot.treeId || state.selectedTree);
+      const sessionTag = snapshot.tag || state.selectedTag;
+      const sizeTier = getSizeTier(focusedSec);
+      const reward = Math.max(5, Math.floor(focusedSec / 60) + (sizeTier.key === "vip" ? 15 : 5));
+      stopTimer();
+
+      state.coins += reward;
+      state.timeByTag[sessionTag] = (state.timeByTag[sessionTag] || 0) + focusedSec;
+
+      const today = getTodayStr();
+      const yesterday = getYesterdayStr();
+      if (state.todayDate !== today) {
+        state.todayDate = today;
+        state.todayFocusSec = 0;
+        if (state.lastStreakDate !== today && state.lastStreakDate !== yesterday) state.streakDays = 0;
+      }
+      state.todayFocusSec += focusedSec;
+      if (state.todayFocusSec >= state.dailyGoalMin * 60 && state.lastStreakDate !== today) {
+        state.streakDays += 1;
+        state.lastStreakDate = today;
+      }
+      if (state.cycleDate !== today) { state.cycleDate = today; state.cycleCountToday = 0; }
+      state.cycleCountToday += 1;
+      pendingAutoBreakDuration = state.cycleCountToday % 4 === 0 ? 900 : (state.nextBreakSeconds || 300);
+
+      plantDisplayEl.classList.remove("growing");
+      plantDisplayEl.textContent = tree.emoji;
+      stageLabelEl.textContent = `Delivered! ${sizeTier.label} ${tree.name} planted!`;
+
+      plantInPlot(tree, sizeTier);
+      pendingNoteTarget = logHistory(tree, elapsedSec, "completed", sizeTier, snapshot);
+      if (pendingNoteTarget.taskName) {
+        const matchedTask = state.tasks.find(t => t.text === pendingNoteTarget.taskName && !t.done && t.tag === sessionTag);
+        if (matchedTask) { matchedTask.done = true; matchedTask.sessionId = pendingNoteTarget.sessionId; }
+      }
+      activeSession = null;
+      focusTimerAccumulatedMs = 0;
+      checkAchievements();
+      renderAchievements();
+      saveState();
+      renderWallet();
+      renderGoal();
+      renderBreakdown();
+      renderWeeklyStats();
+      renderAnalytics();
+      renderTemplates();
+      renderStudySuite();
+
+      sessionNoteInputEl.value = "";
+      sessionNoteModalEl.classList.add("open");
+      setTimeout(() => sessionNoteInputEl.focus(), 0);
+
+      playCompletionChime();
+      sendBrowserNotification("Temu Forest — Focus Complete!", `Planted ${sizeTier.label} ${tree.name} (+${reward} Coins)`);
+
+      const focusScore = elapsedSec > 0 ? Math.max(0, Math.min(100, Math.round(100 * (focusedSec / elapsedSec) * Math.max(0, 1 - snapshot.distractions * 0.05)))) : 0;
+      showToast(`🎉 Complete! +${reward} Coins · Focus score ${focusScore}% · ${snapshot.distractions} distractions.`, true);
+      breakContainerEl.style.display = "block";
+      resetReadout();
+      updateCycleLabel();
+      autoBreakPending = !!state.autoStartBreak;
+    }
+
+    function updateCycleLabel() {
+      if (state.cycleDate !== getTodayStr()) { state.cycleDate = getTodayStr(); state.cycleCountToday = 0; }
+      cycleCountLabel.textContent = `Cycles today: ${state.cycleCountToday} / 4`;
+    }
+
+    function resetReadout() {
+      if (timerType === "stopwatch") {
+        elapsedSeconds = 0;
+        timerReadoutEl.textContent = "00:00";
+      } else {
+        remainingSeconds = selectedDuration;
+        timerReadoutEl.textContent = formatTime(remainingSeconds);
+      }
+    }
+
+    function tickFocusTimer() {
+      if (!isRunning || isPaused || timerType === "break") return;
+      const focusedSec = Math.floor(getCurrentFocusedMs() / 1000);
+      if (timerType === "stopwatch") {
+        elapsedSeconds = focusedSec;
+        timerReadoutEl.textContent = formatTime(elapsedSeconds);
+      } else {
+        remainingSeconds = Math.max(0, selectedDuration - focusedSec);
+        timerReadoutEl.textContent = formatTime(remainingSeconds);
+        if (remainingSeconds <= 0) { completeFocus(); return; }
+      }
+      updatePlantStage();
+      updateLiveSessionMeta();
+    }
+
+    function pauseFocus() {
+      if (!isRunning || isPaused || timerType === "break" || !activeSession) return;
+      const now = Date.now();
+      focusTimerAccumulatedMs = getCurrentFocusedMs(now);
+      const pausedFocusSec = Math.floor(focusTimerAccumulatedMs / 1000);
+      if (timerType === "stopwatch") {
+        elapsedSeconds = pausedFocusSec;
+        timerReadoutEl.textContent = formatTime(elapsedSeconds);
+      } else {
+        remainingSeconds = Math.max(0, selectedDuration - pausedFocusSec);
+        timerReadoutEl.textContent = formatTime(remainingSeconds);
+      }
+      activeSession.pausedAtMs = now;
+      isPaused = true;
+      clearInterval(timerInterval);
+      timerInterval = null;
+      if (activeSession.wasStrict) {
+        activeSession.distractions = (activeSession.distractions || 0) + 1;
+        state.coins = Math.max(0, state.coins - 1);
+        renderWallet();
+        showToast("⏸ Strict pause logged as a distraction. 1 coin deducted (if available).", false);
+      } else {
+        showToast("⏸ Timer paused. Resume when ready.", true);
+      }
+      pauseResumeBtn.textContent = "▶ Resume";
+      plantDisplayEl.classList.remove("growing");
+      updateLiveSessionMeta();
+      saveState();
+    }
+
+    function resumeFocus() {
+      if (!isRunning || !isPaused || timerType === "break" || !activeSession) return;
+      const now = Date.now();
+      activeSession.pausedMs = (activeSession.pausedMs || 0) + Math.max(0, now - (activeSession.pausedAtMs || now));
+      activeSession.pausedAtMs = 0;
+      focusResumeAtMs = now;
+      isPaused = false;
+      pauseResumeBtn.textContent = "⏸ Pause";
+      timerInterval = setInterval(tickFocusTimer, 250);
+      tickFocusTimer();
+      updatePlantStage();
+      showToast("▶ Resumed. Your active-focus clock is running.", true);
+      saveState();
+    }
+
+    function togglePauseResume() {
+      if (isPaused) resumeFocus(); else pauseFocus();
+    }
+
+    function logDistraction() {
+      if (!isRunning || isPaused || timerType === "break" || !activeSession) return;
+      activeSession.distractions = (activeSession.distractions || 0) + 1;
+      updateLiveSessionMeta();
+      showToast(`🚨 Distraction #${activeSession.distractions} logged. Back to the task.`, false);
+    }
+
+    async function startFocus() {
+      if (isRunning || sessionNoteModalEl.classList.contains("open")) return;
+      if (state.strictMode && state.strictFullscreen && !document.fullscreenElement) {
+        if (!document.documentElement.requestFullscreen) {
+          showToast("🖥️ This browser does not support the required fullscreen mode.", false);
+          return;
+        }
+        try {
+          await document.documentElement.requestFullscreen();
+          fullscreenEnteredByApp = true;
+        } catch {
+          showToast("🖥️ Fullscreen was not granted. Turn off that rule or try again.", false);
+          return;
+        }
+      }
+      if (isRunning) return;
+      if ("Notification" in window && Notification.permission === "default") Notification.requestPermission();
+      playSfx("plant");
+      hideToast();
+      breakContainerEl.style.display = "none";
+      isRunning = true;
+      isPaused = false;
+      startBtn.disabled = true;
+      startBtn.style.display = "none";
+      pauseResumeBtn.style.display = "inline-block";
+      distractionBtn.style.display = "inline-block";
+      pauseResumeBtn.disabled = false;
+      distractionBtn.disabled = false;
+      giveUpBtn.disabled = false;
+      strictToggleBtn.disabled = true;
+      strictBlurCheckInput.disabled = true;
+      strictFullscreenInput.disabled = true;
+      document.querySelectorAll(".btn-mode, .btn-tag, .timer-type-btn, #setCustomMinutesBtn, #addTagBtn").forEach(b => (b.disabled = true));
+      templateSelect.disabled = true;
+      taskNameInputEl.disabled = true;
+      currentTaskSelectEl.disabled = true;
+      applyTemplateBtn.disabled = true;
+      saveTemplateBtn.disabled = true;
+
+      const now = Date.now();
+      timerStartedAt = now;
+      focusTimerAccumulatedMs = 0;
+      focusResumeAtMs = now;
+      distractionEpisodeLogged = false;
+      activeSession = {
+        sessionId: makeSessionId(),
+        startedAtMs: now,
+        wasStrict: !!state.strictMode,
+        strictBlurCheck: !!state.strictBlurCheck,
+        strictFullscreen: !!state.strictFullscreen,
+        pausedMs: 0,
+        pausedAtMs: 0,
+        distractions: 0,
+        tag: state.selectedTag,
+        treeId: state.selectedTree,
+        taskName: taskNameInputEl.value.trim().slice(0,100) || (state.tasks.find(t => t.id === currentTaskSelectEl.value)?.text || "")
+      };
+
+      if (timerType === "stopwatch") {
+        elapsedSeconds = 0;
+        timerReadoutEl.textContent = "00:00";
+        finishStopwatchBtn.style.display = "inline-block";
+      } else {
+        remainingSeconds = selectedDuration;
+        timerReadoutEl.textContent = formatTime(remainingSeconds);
+      }
+      timerInterval = setInterval(tickFocusTimer, 250);
+      updatePlantStage();
+      updateLiveSessionMeta();
+    }
+
+    function startBreakTimer(durationSec = 300, automatic = false) {
+      if (isRunning) return;
+      hideToast();
+      breakContainerEl.style.display = "block";
+      breakRecallBoxEl.style.display = state.history.some(h => h.status === "completed" && h.note) ? "block" : "none";
+      breakRecallInputEl.value = "";
+      startBreakBtn.style.display = "none";
+      skipBreakBtn.style.display = "inline-block";
+      prevTimerTypeBeforeBreak = timerType === "break" ? "countdown" : timerType;
+      timerType = "break";
+      isRunning = true;
+      isPaused = false;
+      breakWasAutomatic = automatic;
+      remainingSeconds = Math.max(1, Math.floor(durationSec));
+      timerReadoutEl.textContent = formatTime(remainingSeconds);
+      startBtn.disabled = true;
+      startBtn.style.display = "none";
+      pauseResumeBtn.style.display = "none";
+      distractionBtn.style.display = "none";
+      giveUpBtn.disabled = true;
+      strictToggleBtn.disabled = true;
+      updatePlantStage();
+
+      timerStartedAt = Date.now();
+      timerEndsAt = timerStartedAt + remainingSeconds * 1000;
+      timerInterval = setInterval(() => {
+        remainingSeconds = Math.max(0, Math.ceil((timerEndsAt - Date.now()) / 1000));
+        timerReadoutEl.textContent = formatTime(remainingSeconds);
+        if (remainingSeconds <= 0) {
+          stopTimer();
+          playCompletionChime();
+          sendBrowserNotification("Temu Forest — Break Over!", "Time to get back to 99% OFF grinding!");
+          timerType = prevTimerTypeBeforeBreak;
+          prevTimerTypeBeforeBreak = "countdown";
+          resetReadout();
+          updatePlantStage();
+          showToast("☕ Break over! Back to 99% OFF grinding!", true);
+          if (breakWasAutomatic && state.autoStartNextFocus) setTimeout(() => startFocus(), 250);
+          breakWasAutomatic = false;
+        }
+      }, 250);
+    }
+
+    // Two-step Give Up Modal
+    function openGiveUpModal() {
+      giveUpStep = 1;
+      modalTitle.textContent = "😢 Wait! Don't Abandon Me!";
+      modalBody.textContent = "Are you sure you want to abandon your knockoff plant? It will wither into a Dead Twig and you'll get ZERO Temu Coins!";
+      modalConfirmBtn.textContent = "Yes, I'm a Quitter";
+      giveUpModal.classList.add("open");
+    }
+
+    modalCancelBtn.addEventListener("click", () => {
+      giveUpModal.classList.remove("open");
+      giveUpStep = 1;
+    });
+    modalConfirmBtn.addEventListener("click", () => {
+      if (giveUpStep === 1) {
+        giveUpStep = 2;
+        modalTitle.textContent = "⚠️ FINAL WARNING!";
+        modalBody.textContent = "Your 99% OFF focus streak will be ruined forever and logged in your permanent History. Really kill your plant?";
+        modalConfirmBtn.textContent = "Kill My Plant 💀";
+      } else {
+        giveUpModal.classList.remove("open");
+        failFocus("You gave up!");
+      }
+    });
+
+    function renderStrictToggle() {
+      strictBlurCheckInput.checked = !!state.strictBlurCheck;
+      strictFullscreenInput.checked = !!state.strictFullscreen;
+      strictToggleBtn.textContent = state.strictMode ? "🛡️ Strict Mode: ON" : "🛡️ Strict Mode: OFF";
+      strictToggleBtn.title = state.strictMode
+        ? "Strict Mode ON: tab switching is checked; optional blur and fullscreen rules are controlled below."
+        : "Strict Mode OFF: Strict Mode v2 rules are not enforced.";
+      strictToggleBtn.classList.toggle("active", state.strictMode);
+    }
+
+    function renderWallet() {
+      coinCountEl.textContent = state.coins;
+      const canSpin = state.lastSpinDate !== getTodayStr();
+      openSpinBtn.classList.toggle("available", canSpin);
+      openSpinBtn.textContent = canSpin ? "🎡 Daily Spin!" : "🎡 Spun Today";
+    }
+
+    function getWeekStartDate(base = new Date()) {
+      const d = new Date(base.getFullYear(), base.getMonth(), base.getDate());
+      const day = (d.getDay() + 6) % 7; d.setDate(d.getDate() - day); return d;
+    }
+
+    function renderTaskControls() {
+      const previous = currentTaskSelectEl.value;
+      currentTaskSelectEl.innerHTML = "";
+      const none = document.createElement("option"); none.value = ""; none.textContent = "No task selected"; currentTaskSelectEl.appendChild(none);
+      state.tasks.filter(t => !t.done && t.tag === state.selectedTag).forEach(task => {
+        const option = document.createElement("option"); option.value = task.id; option.textContent = task.text; currentTaskSelectEl.appendChild(option);
+      });
+      if ([...currentTaskSelectEl.options].some(o => o.value === previous)) currentTaskSelectEl.value = previous;
+      else if (taskNameInputEl.value.trim()) currentTaskSelectEl.value = "";
+    }
+
+    function renderStudySuite() {
+      if (!taskListEl) return;
+      taskListEl.innerHTML = "";
+      state.tasks.forEach(task => {
+        const row = document.createElement("div"); row.className = "study-item";
+        const info = document.createElement("div");
+        const title = document.createElement("strong"); title.textContent = `${task.done ? "☑" : "□"} ${task.text}`;
+        const meta = document.createElement("small"); meta.textContent = `${task.tag}${task.sessionId ? ` · receipt ${task.sessionId.slice(0,8)}` : ""}`;
+        info.append(title,meta);
+        const actions = document.createElement("div");
+        const choose = document.createElement("button"); choose.textContent = task.done ? "Done" : "Use"; choose.disabled = task.done;
+        choose.addEventListener("click", () => { state.selectedTag = task.tag; taskNameInputEl.value = task.text; renderTags(); renderTaskControls(); saveState(); });
+        const del = document.createElement("button"); del.textContent = "×"; del.title = "Delete task";
+        del.addEventListener("click", () => { state.tasks = state.tasks.filter(t => t.id !== task.id); renderStudySuite(); renderTaskControls(); saveState(); });
+        actions.append(choose,del); row.append(info,actions); taskListEl.appendChild(row);
+      });
+      if (!state.tasks.length) taskListEl.innerHTML = '<p class="receipt-empty">No tasks yet. Add one small, concrete next action.</p>';
+
+      deadlineListEl.innerHTML = "";
+      const today = new Date(getTodayStr()+"T00:00:00");
+      const upcoming = state.deadlines.filter(d => d.date >= getTodayStr()).sort((a,b)=>a.date.localeCompare(b.date))[0];
+      if (upcoming) { const daysUntil=Math.ceil((new Date(upcoming.date+"T00:00:00")-today)/86400000); deadlineBannerEl.style.display="flex"; deadlineBannerTextEl.textContent=daysUntil===0?`📅 ${upcoming.label} is due today.`:`📅 ${upcoming.label} in ${daysUntil} day${daysUntil===1?"":"s"}.`; }
+      else { deadlineBannerEl.style.display="none"; }
+      state.deadlines.sort((a,b)=>a.date.localeCompare(b.date)).forEach(deadline => {
+        const row=document.createElement("div"); row.className="study-item";
+        const days=Math.ceil((new Date(deadline.date+"T00:00:00")-today)/86400000);
+        const info=document.createElement("div"); const title=document.createElement("strong"); title.textContent=deadline.label;
+        const meta=document.createElement("small"); meta.textContent=days<0?`${Math.abs(days)} days overdue`:days===0?"Due today":`In ${days} days`;
+        info.append(title,meta); const del=document.createElement("button"); del.textContent="Remove"; del.addEventListener("click",()=>{state.deadlines=state.deadlines.filter(d=>d.id!==deadline.id);saveState();renderStudySuite();}); row.append(info,del); deadlineListEl.appendChild(row);
+      });
+      if (!state.deadlines.length) deadlineListEl.innerHTML='<p class="receipt-empty">No deadlines added.</p>';
+
+      tagGoalsListEl.innerHTML="";
+      state.tags.forEach(tag=>{
+        const row=document.createElement("div"); row.className="study-item";
+        const label=document.createElement("strong"); label.textContent=tag;
+        const input=document.createElement("input"); input.type="number"; input.min="0"; input.max="480"; input.value=state.tagGoals[tag]||0; input.style.width="76px"; input.setAttribute("aria-label",`${tag} daily goal minutes`);
+        const save=document.createElement("button"); save.textContent="Set"; save.addEventListener("click",()=>{state.tagGoals[tag]=Math.max(0,Math.min(480,Math.floor(Number(input.value)||0)));saveState();renderStudySuite();});
+        const todayKey=getTodayStr(); const tagToday=state.history.filter(h=>h.tag===tag&&getHistoryTimestamp(h)!==null&&getLocalDateKey(new Date(getHistoryTimestamp(h)))===todayKey).reduce((sum,h)=>sum+getFocusedDuration(h),0);
+        const goal=state.tagGoals[tag]||0; const progress=document.createElement("small"); progress.textContent=goal?`${Math.floor(tagToday/60)} / ${goal} min today`:`${Math.floor(tagToday/60)} min today · no goal set`;
+        const track=document.createElement("div");track.className="bar-track";track.style.height="8px";track.style.marginTop="5px";
+        const fill=document.createElement("div");fill.className="bar-fill";fill.style.width=goal?`${Math.min(100,tagToday/(goal*60)*100)}%`:"0%";track.appendChild(fill);
+        const infoWrap=document.createElement("div");infoWrap.style.flex="1";infoWrap.append(progress,track);
+        row.append(label,infoWrap,input,save); tagGoalsListEl.appendChild(row);
+      });
+
+      const due=state.history.filter(h=>h.status==="completed"&&h.note&&h.reviewAt&&h.reviewAt<=Date.now()).sort((a,b)=>a.reviewAt-b.reviewAt);
+      reviewQueueEl.innerHTML="";
+      due.forEach(item=>{
+        const card=document.createElement("div"); card.className="study-item review-card";
+        const title=document.createElement("strong"); title.textContent=`📚 ${item.taskName||item.tag} · ${item.date}`;
+        const reveal=document.createElement("button"); reveal.textContent="Reveal note";
+        const note=document.createElement("div"); note.className="review-note"; note.hidden=true; note.textContent=item.note;
+        reveal.addEventListener("click",()=>{note.hidden=!note.hidden;reveal.textContent=note.hidden?"Reveal note":"Hide note";});
+        const reschedule=document.createElement("button"); reschedule.textContent="Re-read & reschedule";
+        reschedule.addEventListener("click",()=>{const intervals=[1,3,7,14,30];const next=Math.min(4,(item.reviewStage||0)+1);item.reviewStage=next;item.reviewAt=Date.now()+intervals[next]*86400000;saveState();renderStudySuite();showToast(`📚 Review scheduled in ${intervals[next]} days.`,true);});
+        const top=document.createElement("div");top.style.display="flex";top.style.justifyContent="space-between";top.style.gap="6px";top.append(title,reveal);card.append(top,note,reschedule);reviewQueueEl.appendChild(card);
+      });
+      if (!due.length) reviewQueueEl.innerHTML='<p class="receipt-empty">No reviews due. Notes from completed sessions enter the queue tomorrow.</p>';
+
+      weeklyGoalInputEl.value=state.weeklyGoalMin;
+      const start=getWeekStartDate(); const startMs=start.getTime();
+      const weeklySecs=state.history.filter(h=>getHistoryTimestamp(h)!==null&&getHistoryTimestamp(h)>=startMs).reduce((sum,h)=>sum+getFocusedDuration(h),0);
+      weeklyGoalProgressEl.textContent=`This week: ${Math.floor(weeklySecs/60)} / ${state.weeklyGoalMin} min (${Math.min(100,Math.round(weeklySecs/60/state.weeklyGoalMin*100))}%)`;
+      renderTimeOfDayInsights();
+      renderTaskControls();
+    }
+
+    function renderTimeOfDayInsights() {
+      const totals=Array(24).fill(0), counts=Array(24).fill(0); state.history.filter(h=>Number.isFinite(h.startedAt)).forEach(h=>{const hour=new Date(h.startedAt).getHours();totals[hour]+=getFocusedDuration(h);counts[hour]++;});
+      const averages=totals.map((seconds,hour)=>({seconds:counts[hour]?seconds/counts[hour]:0,hour,count:counts[hour]}));
+      const active=averages.filter(x=>x.count>0).sort((a,b)=>b.seconds-a.seconds);
+      timeOfDayInsightEl.textContent=active.length?`Highest average: ${String(active[0].hour).padStart(2,"0")}:00 (${formatDurationShort(Math.round(active[0].seconds))} per session, n=${active[0].count}). Lowest average: ${String(active[active.length-1].hour).padStart(2,"0")}:00 (${formatDurationShort(Math.round(active[active.length-1].seconds))}, n=${active[active.length-1].count}). Small samples can be misleading.`:"Complete sessions with start timestamps to see your time-of-day pattern.";
+      hourBarsEl.innerHTML=""; const max=Math.max(1,...averages.map(x=>x.seconds));
+      for(let hour=8;hour<20;hour++) { const avg=averages[hour].seconds; const bar=document.createElement("div");bar.className="hour-bar";bar.style.height=`${Math.max(3,avg/max*62)}px`;bar.title=`${hour}:00 — ${formatDurationShort(Math.round(avg))} average, ${counts[hour]} sessions`;const label=document.createElement("span");label.textContent=String(hour).padStart(2,"0");bar.appendChild(label);hourBarsEl.appendChild(bar); }
+    }
+
+    function renderGoal() {
+      streakCountEl.textContent = state.streakDays;
+      dailyGoalInput.value = state.dailyGoalMin;
+      const focusedMin = Math.floor(state.todayFocusSec / 60);
+      const pct = Math.min(100, Math.round((focusedMin / state.dailyGoalMin) * 100));
+      goalProgressTextEl.textContent = `${focusedMin}m / ${state.dailyGoalMin}m (${pct}%)`;
+      goalBarFillEl.style.width = `${pct}%`;
+    }
+
+    function renderTags() {
+      tagButtonsEl.innerHTML = "";
+      state.tags.forEach(tag => {
+        const btn = document.createElement("button");
+        btn.className = "btn-tag" + (state.selectedTag === tag ? " active" : "");
+        btn.dataset.tag = tag;
+        btn.textContent = `🏷️ ${tag}`;
+        tagButtonsEl.appendChild(btn);
+      });
+    }
+
+    function renderPlot() {
+      const totalPages = Math.max(1, Math.ceil(state.plot.length / 12));
+      if (currentPage >= totalPages) currentPage = totalPages - 1;
+      const start = currentPage * 12;
+
+      plotGridEl.innerHTML = "";
+      for (let i = 0; i < 12; i++) {
+        const cell = state.plot[start + i] || null;
+        const div = document.createElement("div");
+        div.className = "plot-cell";
+        if (cell) {
+          const badge = document.createElement("span");
+          badge.className = cell.sizeTier === "vip" ? "size-badge vip" : "size-badge";
+          badge.textContent = cell.sizeLabel || "TINY";
+
+          const emojiSpan = document.createElement("span");
+          const sizeClass = cell.sizeTier === "vip" ? "size-vip" : cell.sizeTier === "standard" ? "size-standard" : "size-tiny";
+          emojiSpan.className = `tree-emoji ${sizeClass}`;
+          emojiSpan.textContent = cell.emoji;
+
+          const labelSpan = document.createElement("span");
+          labelSpan.className = "cell-label";
+          labelSpan.textContent = cell.name;
+
+          const plantedWhen = Number.isFinite(cell.timestamp) ? new Date(cell.timestamp).toLocaleString() : "Date unavailable";
+          div.title = `${cell.name} • ${cell.sizeLabel || "TINY"} • ${plantedWhen}${cell.note ? " • " + cell.note : ""}`;
+          div.append(badge, emojiSpan, labelSpan);
+        } else {
+          const empty = document.createElement("span");
+          empty.style.opacity = "0.25";
+          empty.style.fontSize = "1.1rem";
+          empty.textContent = "🟫";
+          div.appendChild(empty);
+        }
+        plotGridEl.appendChild(div);
+      }
+
+      pageIndicatorEl.textContent = `Page ${currentPage + 1} / ${totalPages}`;
+      prevPageBtn.disabled = currentPage === 0;
+      nextPageBtn.disabled = currentPage >= totalPages - 1;
+      plotStatsEl.textContent = `${state.plot.length} trees planted`;
+    }
+
+    function renderBreakdown() {
+      breakdownChartEl.innerHTML = "";
+      const entries = getEntriesForPeriod(activeTagPeriod, { completedOnly: true });
+      const totals = {};
+      entries.forEach(item => {
+        const tag = (item.tag || "Study").slice(0, 18);
+        totals[tag] = (totals[tag] || 0) + getFocusedDuration(item);
+      });
+      state.tags.forEach(tag => { if (!(tag in totals)) totals[tag] = 0; });
+      const total = Object.values(totals).reduce((a, b) => a + b, 0);
+      const sortedTags = Object.keys(totals).sort((a, b) => totals[b] - totals[a]);
+      if (!sortedTags.length) {
+        const empty = document.createElement("p");
+        empty.className = "receipt-empty";
+        empty.textContent = "No completed sessions in this period yet.";
+        breakdownChartEl.appendChild(empty);
+        return;
+      }
+      sortedTags.forEach(tag => {
+        const secs = totals[tag] || 0;
+        const pct = total > 0 ? Math.round((secs / total) * 100) : 0;
+        const row = document.createElement("div");
+        row.className = "bar-row";
+        const header = document.createElement("div");
+        header.className = "bar-header";
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = tag;
+        const valSpan = document.createElement("span");
+        valSpan.textContent = `${formatDurationShort(secs)} (${pct}%)`;
+        header.append(nameSpan, valSpan);
+        const track = document.createElement("div");
+        track.className = "bar-track";
+        const fill = document.createElement("div");
+        fill.className = "bar-fill";
+        fill.style.width = `${pct}%`;
+        track.appendChild(fill);
+        row.append(header, track);
+        breakdownChartEl.appendChild(row);
+      });
+    }
+
+    function renderAnalytics() {
+      const periods = [
+        { key: "today", label: "Today" },
+        { key: "week", label: "This week" },
+        { key: "month", label: "This month" },
+        { key: "all", label: "All-time" }
+      ];
+      timeStatsGridEl.innerHTML = "";
+      periods.forEach(period => {
+        const rows = getEntriesForPeriod(period.key);
+        const seconds = rows.reduce((sum, row) => sum + getFocusedDuration(row), 0);
+        const card = document.createElement("div");
+        card.className = "analytics-period-card";
+        const value = document.createElement("strong");
+        value.textContent = formatDurationShort(seconds);
+        const label = document.createElement("span");
+        label.textContent = `${period.label} focus time`;
+        card.append(value, label);
+        timeStatsGridEl.appendChild(card);
+      });
+
+      const totalSessions = state.history.length;
+      const withered = state.history.filter(item => item.status === "withered").length;
+      const witherRate = totalSessions ? Math.round((withered / totalSessions) * 100) : 0;
+      const plantedTrees = state.plot.filter(item => item.name !== DEAD_TWIG.name).length;
+      const allRows = state.history.slice();
+      const longest = allRows.reduce((best, item) => Math.max(best, getFocusedDuration(item)), 0);
+      const tagUse = {};
+      allRows.forEach(item => { const tag = item.tag || "Study"; tagUse[tag] = (tagUse[tag] || 0) + 1; });
+      const mostUsed = Object.entries(tagUse).sort((a, b) => b[1] - a[1])[0];
+      const dayTotals = {};
+      allRows.forEach(item => {
+        const stamp = getHistoryTimestamp(item);
+        if (stamp === null) return;
+        const key = getLocalDateKey(new Date(stamp));
+        dayTotals[key] = (dayTotals[key] || 0) + getFocusedDuration(item);
+      });
+      const bestDay = Object.entries(dayTotals).sort((a, b) => b[1] - a[1])[0];
+      const details = [
+        { value: String(plantedTrees), label: "Trees planted" },
+        { value: `${witherRate}%`, label: `Wither rate (${withered}/${totalSessions})` },
+        { value: bestDay ? `${bestDay[0]} · ${formatDurationShort(bestDay[1])}` : "—", label: "Best day" },
+        { value: formatDurationShort(longest), label: "Longest session" },
+        { value: mostUsed ? `${mostUsed[0]} · ${mostUsed[1]}` : "—", label: "Most-used tag (sessions)" }
+      ];
+      analyticsDetailGridEl.innerHTML = "";
+      details.forEach(stat => {
+        const card = document.createElement("div");
+        card.className = "analytics-detail-card";
+        const value = document.createElement("strong");
+        value.textContent = stat.value;
+        const label = document.createElement("span");
+        label.textContent = stat.label;
+        card.append(value, label);
+        analyticsDetailGridEl.appendChild(card);
+      });
+
+      // Seven-day SVG sparkline. Data is derived from local-date session timestamps.
+      while (focusSparklineEl.firstChild) focusSparklineEl.removeChild(focusSparklineEl.firstChild);
+      const today = new Date();
+      const sparkDays = Array.from({ length: 7 }, (_, i) => {
+        const date = new Date(today.getFullYear(), today.getMonth(), today.getDate() - (6 - i));
+        const key = getLocalDateKey(date);
+        return { key, label: date.toLocaleDateString([], { weekday: "short" }), seconds: dayTotals[key] || 0 };
+      });
+      const maxSec = Math.max(1, ...sparkDays.map(day => day.seconds));
+      const ns = "http://www.w3.org/2000/svg";
+      sparkDays.forEach((day, index) => {
+        const barHeight = day.seconds ? Math.max(3, (day.seconds / maxSec) * 38) : 2;
+        const rect = document.createElementNS(ns, "rect");
+        rect.setAttribute("x", String(12 + index * 58));
+        rect.setAttribute("y", String(43 - barHeight));
+        rect.setAttribute("width", "34");
+        rect.setAttribute("height", String(barHeight));
+        rect.setAttribute("rx", "4");
+        rect.setAttribute("fill", "#ff5000");
+        const title = document.createElementNS(ns, "title");
+        title.textContent = `${day.key}: ${formatDurationShort(day.seconds)}`;
+        rect.appendChild(title);
+        focusSparklineEl.appendChild(rect);
+        const label = document.createElementNS(ns, "text");
+        label.setAttribute("x", String(29 + index * 58));
+        label.setAttribute("y", "56");
+        label.setAttribute("text-anchor", "middle");
+        label.setAttribute("font-size", "9");
+        label.setAttribute("fill", "#555");
+        label.textContent = day.label;
+        focusSparklineEl.appendChild(label);
+      });
+    }
+
+    const ACHIEVEMENTS = [
+      { id: "first_dead_twig", icon: "🪵", name: "First Dead Twig", desc: "Log your first withered session." },
+      { id: "landfill_owner", icon: "🏚️", name: "Landfill Owner", desc: "Collect 10 withered receipts." },
+      { id: "vip_giant", icon: "👑", name: "VIP Giant", desc: "Complete a 45-minute session." },
+      { id: "spin_addict", icon: "🎡", name: "Spin Addict", desc: "Spin on 7 consecutive days." },
+      { id: "strict_survivor", icon: "🛡️", name: "Strict Survivor", desc: "Log 10 Strict Mode sessions." }
+    ];
+
+    function recordAchievement(id, when) {
+      if (state.unlockedAchievements[id]) return false;
+      const normalized = (Number.isFinite(when) && when > 0 ? new Date(when).toISOString() : normalizeIso(when)) || new Date().toISOString();
+      state.unlockedAchievements[id] = normalized;
+      return true;
+    }
+
+    function recordTimeForRows(rows, indexFromStart = 0) {
+      const ordered = rows.slice().sort((a, b) => (getHistoryTimestamp(a) || 0) - (getHistoryTimestamp(b) || 0));
+      const record = ordered[indexFromStart];
+      return record ? (getHistoryTimestamp(record) || "") : "";
+    }
+
+    function checkAchievements(silent = false) {
+      const newlyUnlocked = [];
+      const witheredRows = state.history.filter(item => item.status === "withered");
+      const vipRows = state.history.filter(item => item.status === "completed" && getFocusedDuration(item) >= 45 * 60);
+      const strictRows = state.history.filter(item => item.wasStrict === true);
+      const tests = [
+        ["first_dead_twig", witheredRows.length >= 1, recordTimeForRows(witheredRows, 0)],
+        ["landfill_owner", witheredRows.length >= 10, recordTimeForRows(witheredRows, 9)],
+        ["vip_giant", vipRows.length >= 1, recordTimeForRows(vipRows, 0)],
+        ["spin_addict", state.spinStreakDays >= 7, new Date().toISOString()],
+        ["strict_survivor", strictRows.length >= 10, recordTimeForRows(strictRows, 9)]
+      ];
+      tests.forEach(([id, qualifies, when]) => {
+        if (qualifies && recordAchievement(id, when)) newlyUnlocked.push(ACHIEVEMENTS.find(a => a.id === id));
+      });
+      if (newlyUnlocked.length) {
+        saveState();
+        if (!silent) showToast(`🏆 Unlocked: ${newlyUnlocked.map(a => a.name).join(", ")}!`, true);
+      }
+      return newlyUnlocked;
+    }
+
+    function renderAchievements() {
+      achievementGridEl.innerHTML = "";
+      ACHIEVEMENTS.forEach(achievement => {
+        const unlockedAt = state.unlockedAchievements[achievement.id];
+        const card = document.createElement("div");
+        card.className = "achievement-card" + (unlockedAt ? "" : " locked");
+        const icon = document.createElement("div");
+        icon.className = "achievement-icon";
+        icon.textContent = unlockedAt ? achievement.icon : "🔒";
+        const name = document.createElement("div");
+        name.className = "achievement-name";
+        name.textContent = achievement.name;
+        const desc = document.createElement("div");
+        desc.className = "achievement-desc";
+        desc.textContent = achievement.desc;
+        card.append(icon, name, desc);
+        if (unlockedAt) {
+          const date = document.createElement("div");
+          date.className = "achievement-date";
+          date.textContent = `Unlocked ${new Date(unlockedAt).toLocaleDateString()}`;
+          card.appendChild(date);
+        } else {
+          const status = document.createElement("div");
+          status.className = "achievement-date";
+          status.textContent = "Not yet unlocked";
+          card.appendChild(status);
+        }
+        achievementGridEl.appendChild(card);
+      });
+    }
+
+    function renderWeeklyStats() {
+      const now = new Date();
+      const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const dayOffset = (monday.getDay() + 6) % 7;
+      monday.setDate(monday.getDate() - dayOffset);
+      const buckets = Array.from({ length: 7 }, (_, i) => {
+        const date = new Date(monday);
+        date.setDate(monday.getDate() + i);
+        return { date, key: getLocalDateKey(date), seconds: 0 };
+      });
+
+      state.history.forEach(item => {
+        if (item.status !== "completed" || !Number.isFinite(item.timestamp)) return;
+        const key = getLocalDateKey(new Date(item.timestamp));
+        const bucket = buckets.find(day => day.key === key);
+        if (bucket) bucket.seconds += getFocusedDuration(item);
+      });
+
+      const totalSec = buckets.reduce((sum, day) => sum + day.seconds, 0);
+      const activeDays = buckets.filter(day => day.seconds > 0).length;
+      const bestDay = buckets.reduce((best, day) => day.seconds > best.seconds ? day : best, buckets[0]);
+      weeklySummaryEl.innerHTML = "";
+      [
+        { value: formatDurationShort(totalSec), label: "Focused this week" },
+        { value: `${activeDays}/7`, label: "Days with focus" },
+        { value: bestDay.seconds ? bestDay.date.toLocaleDateString([], { weekday: "short" }) : "—", label: "Top focus day" }
+      ].forEach(stat => {
+        const card = document.createElement("div");
+        card.className = "weekly-stat";
+        const value = document.createElement("strong");
+        value.textContent = stat.value;
+        const label = document.createElement("span");
+        label.textContent = stat.label;
+        card.append(value, label);
+        weeklySummaryEl.appendChild(card);
+      });
+
+      weekStripEl.innerHTML = "";
+      const dayNames = ["M", "T", "W", "T", "F", "S", "S"];
+      buckets.forEach((day, i) => {
+        const cell = document.createElement("div");
+        cell.className = "week-day" + (day.seconds >= state.dailyGoalMin * 60 ? " hit" : "") +
+          (day.key === getLocalDateKey(now) ? " today" : "");
+        const name = document.createElement("strong");
+        name.textContent = dayNames[i];
+        const amount = document.createElement("span");
+        amount.textContent = `${Math.floor(day.seconds / 60)}m`;
+        cell.title = `${day.key}: ${formatDurationShort(day.seconds)} focused`;
+        cell.append(name, amount);
+        weekStripEl.appendChild(cell);
+      });
+    }
+
+    function createReceiptElement(item) {
+      const div = document.createElement("div");
+      div.className = "history-item" + (item.status === "withered" ? " withered" : "");
+      const left = document.createElement("div");
+      const title = document.createElement("strong");
+      title.textContent = `${item.emoji} ${item.treeName}`;
+      const sizeText = document.createTextNode(` (${item.sizeLabel})`);
+      const br1 = document.createElement("br");
+      const meta = document.createElement("span");
+      meta.style.color = "#666";
+      meta.style.fontSize = "0.75rem";
+      meta.textContent = `${item.date} • 🏷️ ${item.tag}`;
+      left.append(title, sizeText, br1, meta);
+      if (item.taskName) {
+        const task = document.createElement("span");
+        task.className = "history-note";
+        task.textContent = `📚 Task: ${item.taskName}`;
+        left.appendChild(task);
+      }
+      if (item.note) {
+        const note = document.createElement("span");
+        note.className = "history-note";
+        note.textContent = `📝 ${item.note}`;
+        left.appendChild(note);
+      }
+      const extra = document.createElement("span");
+      extra.className = "receipt-meta-extra";
+      const start = item.startedAt ? new Date(item.startedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }) : "start time unavailable";
+      const end = item.endedAt ? new Date(item.endedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }) : "end time unavailable";
+      const strictLabel = item.wasStrict === null || item.wasStrict === undefined ? "Strict unknown" : item.wasStrict ? "Strict ON" : "Strict OFF";
+      extra.textContent = `${start} → ${end} • Elapsed ${formatDurationShort(item.durationSec || 0)} • Focus ${formatDurationShort(getFocusedDuration(item))} • Paused ${formatDurationShort(item.pausedSec || 0)} • ${item.distractions || 0} distractions • ${item.focusScore == null ? "Score —" : `Score ${item.focusScore}%`} • ${strictLabel}${item.sessionId ? ` • ID ${item.sessionId.slice(0, 8)}` : ""}`;
+      left.appendChild(extra);
+
+      const right = document.createElement("div");
+      right.style.textAlign = "right";
+      right.style.fontWeight = "900";
+      const durText = document.createTextNode(formatDurationShort(getFocusedDuration(item)));
+      const br2 = document.createElement("br");
+      const statusSpan = document.createElement("span");
+      statusSpan.style.fontSize = "0.72rem";
+      statusSpan.style.color = item.status === "withered" ? "var(--temu-red)" : "#198754";
+      statusSpan.textContent = item.status === "withered" ? "💀 WITHERED" : "✅ PLANTED";
+      right.append(durText, br2, statusSpan);
+      div.append(left, right);
+      return div;
+    }
+
+    function renderHistory() {
+      historyListEl.innerHTML = "";
+      historyListViewBtn.classList.toggle("active", historyView === "list");
+      historyTimelineViewBtn.classList.toggle("active", historyView === "timeline");
+      if (!state.history.length) {
+        const p = document.createElement("p");
+        p.className = "receipt-empty";
+        p.textContent = "No focus receipts yet. Plant something!";
+        historyListEl.appendChild(p);
+        return;
+      }
+      if (historyView === "list") {
+        state.history.forEach(item => historyListEl.appendChild(createReceiptElement(item)));
+        return;
+      }
+
+      const groups = new Map();
+      state.history.forEach(item => {
+        const stamp = getHistoryTimestamp(item);
+        const key = stamp === null ? "unknown" : getLocalDateKey(new Date(stamp));
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push(item);
+      });
+      [...groups.entries()].forEach(([key, items]) => {
+        const group = document.createElement("div");
+        group.className = "timeline-group";
+        const date = document.createElement("div");
+        date.className = "timeline-date";
+        if (key === "unknown") date.textContent = "Date unavailable";
+        else {
+          const d = new Date(`${key}T00:00:00`);
+          date.textContent = d.toLocaleDateString([], { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+        }
+        group.appendChild(date);
+        items.forEach(item => {
+          const session = createReceiptElement(item);
+          session.classList.add("timeline-session");
+          group.appendChild(session);
+        });
+        historyListEl.appendChild(group);
+      });
+    }
+
+    function downloadBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function csvCell(value) {
+      const text = value === null || value === undefined ? "" : String(value);
+      return `"${text.replace(/"/g, '""')}"`;
+    }
+
+    function exportHistoryCsv() {
+      const headers = ["date", "startedAt", "endedAt", "durationSec", "focusedSec", "pausedSec", "distractions", "focusScore", "tag", "treeName", "status", "sizeLabel", "sessionId", "wasStrict", "taskName", "note", "reviewAt"];
+      const rows = state.history.map(item => {
+        const stamp = getHistoryTimestamp(item);
+        const date = stamp === null ? item.date || "" : getLocalDateKey(new Date(stamp));
+        return [date, item.startedAt || "", item.endedAt || "", item.durationSec, getFocusedDuration(item), item.pausedSec || 0, item.distractions || 0, item.focusScore ?? "", item.tag, item.treeName, item.status, item.sizeLabel, item.sessionId || "", item.wasStrict === null ? "unknown" : item.wasStrict ? "true" : "false", item.taskName || "", item.note || "", item.reviewAt ? new Date(item.reviewAt).toISOString() : ""];
+      });
+      const csv = "\uFEFF" + [headers, ...rows].map(row => row.map(csvCell).join(",")).join("\r\n");
+      downloadBlob(new Blob([csv], { type: "text/csv;charset=utf-8" }), `temu_forest_receipts_${getTodayStr()}.csv`);
+      showToast("📄 CSV receipts exported. Open it in Sheets or Excel.", true);
+    }
+
+    function exportPlotPng() {
+      const canvas = document.createElement("canvas");
+      canvas.width = 1200;
+      canvas.height = 900;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) { showToast("🖼️ Canvas export is unavailable in this browser.", false); return; }
+      ctx.fillStyle = "#fff5ee";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#e60012";
+      ctx.fillRect(0, 0, canvas.width, 130);
+      ctx.fillStyle = "#ffe600";
+      ctx.font = "bold 54px Arial, sans-serif";
+      ctx.fillText("TEMU FOREST", 48, 72);
+      ctx.font = "bold 23px Arial, sans-serif";
+      ctx.fillStyle = "#ffffff";
+      ctx.fillText("Your Discount Plot · 99% OFF FOCUS", 52, 108);
+      const pageStart = currentPage * 12;
+      const cellW = 270, cellH = 205, gap = 18, left = 42, top = 165;
+      for (let i = 0; i < 12; i++) {
+        const col = i % 4, row = Math.floor(i / 4);
+        const x = left + col * (cellW + gap), y = top + row * (cellH + gap);
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(x, y, cellW, cellH);
+        ctx.strokeStyle = "#1a1a1a";
+        ctx.lineWidth = 5;
+        ctx.strokeRect(x, y, cellW, cellH);
+        const item = state.plot[pageStart + i];
+        if (item) {
+          ctx.textAlign = "center";
+          ctx.fillStyle = "#e60012";
+          ctx.font = "bold 17px Arial, sans-serif";
+          ctx.fillText(item.sizeLabel || "TINY", x + cellW / 2, y + 30);
+          ctx.font = "74px Arial, sans-serif";
+          ctx.fillStyle = "#1a1a1a";
+          ctx.fillText(item.emoji || "🌱", x + cellW / 2, y + 118);
+          ctx.font = "bold 18px Arial, sans-serif";
+          ctx.fillText(String(item.name || "Tree").slice(0, 22), x + cellW / 2, y + 158);
+        } else {
+          ctx.textAlign = "center";
+          ctx.font = "56px Arial, sans-serif";
+          ctx.fillStyle = "#c9b8ad";
+          ctx.fillText("🟫", x + cellW / 2, y + 118);
+          ctx.font = "bold 16px Arial, sans-serif";
+          ctx.fillText("EMPTY SLOT", x + cellW / 2, y + 158);
+        }
+      }
+      ctx.save();
+      ctx.translate(600, 530);
+      ctx.rotate(-Math.PI / 7);
+      ctx.globalAlpha = 0.16;
+      ctx.fillStyle = "#e60012";
+      ctx.font = "bold 118px Arial, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("99% OFF", 0, 0);
+      ctx.restore();
+      ctx.textAlign = "left";
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = "#333333";
+      ctx.font = "bold 18px Arial, sans-serif";
+      ctx.fillText(`${state.plot.length} total plot items · Page ${currentPage + 1} · ${getTodayStr()}`, 44, 858);
+      canvas.toBlob(blob => {
+        if (!blob) { showToast("🖼️ Could not create the PNG in this browser.", false); return; }
+        downloadBlob(blob, `temu_forest_plot_page_${currentPage + 1}_${getTodayStr()}.png`);
+        showToast("🖼️ Discount Plot PNG exported!", true);
+      }, "image/png");
+    }
+
+    function renderShop() {
+      shopGridEl.innerHTML = "";
+      SHOP_TREES.forEach(tree => {
+        const owned = state.ownedTrees.includes(tree.id);
+        const equipped = state.selectedTree === tree.id;
+
+        const card = document.createElement("div");
+        card.className = "shop-item" + (equipped ? " selected" : "");
+
+        let btnText = `Buy (${tree.price} 🪙)`;
+        let btnClass = "shop-btn";
+        if (equipped) { btnText = "✓ Equipped"; btnClass += " equipped"; }
+        else if (owned) { btnText = "Equip"; btnClass += " owned"; }
+
+        const emojiEl = document.createElement("div");
+        emojiEl.className = "shop-emoji";
+        emojiEl.textContent = tree.emoji;
+        const nameEl = document.createElement("div");
+        nameEl.className = "shop-name";
+        nameEl.textContent = tree.name;
+        const descEl = document.createElement("div");
+        descEl.className = "shop-desc";
+        descEl.textContent = tree.desc;
+        const priceEl = document.createElement("div");
+        priceEl.className = "shop-price";
+        priceEl.textContent = tree.price === 0 ? "FREE (99% OFF)" : `${tree.price} Coins`;
+        const reviewEl = document.createElement("div");
+        reviewEl.className = "shop-review";
+        const starsEl = document.createElement("span");
+        starsEl.className = "review-stars";
+        starsEl.textContent = "⭐⭐⭐⭐⭐";
+        const reviewTextEl = document.createElement("span");
+        reviewTextEl.textContent = SHOP_REVIEWS[SHOP_TREES.indexOf(tree) % SHOP_REVIEWS.length];
+        reviewEl.append(starsEl, reviewTextEl);
+        const buttonEl = document.createElement("button");
+        buttonEl.className = btnClass;
+        buttonEl.textContent = btnText;
+        card.append(emojiEl, nameEl, descEl, priceEl, reviewEl, buttonEl);
+
+        buttonEl.addEventListener("click", () => {
+          if (equipped) return;
+          if (owned) {
+            state.selectedTree = tree.id;
+            saveState();
+            renderShop();
+            updatePlantStage();
+            return;
+          }
+          if (state.coins < tree.price) {
+            showToast(`💸 Not enough Temu Coins for ${tree.name}!`, false);
+            return;
+          }
+          state.coins -= tree.price;
+          state.ownedTrees.push(tree.id);
+          state.selectedTree = tree.id;
+          playSfx("buy");
+          saveState();
+          renderWallet();
+          renderShop();
+          updatePlantStage();
+          showToast(`🛍️ Purchased & equipped ${tree.name}!`, true);
+        });
+
+        shopGridEl.appendChild(card);
+      });
+    }
+
+    // Completion note modal: annotate only the exact receipt created by this session.
+    saveSessionNoteBtn.addEventListener("click", () => finishSessionNote(true));
+    skipSessionNoteBtn.addEventListener("click", () => finishSessionNote(false));
+    sessionNoteInputEl.addEventListener("keydown", event => {
+      if (event.key === "Enter") { event.preventDefault(); finishSessionNote(true); }
+      if (event.key === "Escape") finishSessionNote(false);
+    });
+
+    function registerDetectedDistraction() {
+      if (!isRunning || isPaused || timerType === "break" || !activeSession || distractionEpisodeLogged) return;
+      distractionEpisodeLogged = true;
+      activeSession.distractions = (activeSession.distractions || 0) + 1;
+      updateLiveSessionMeta();
+    }
+
+    // Event Listeners
+    applyTemplateBtn.addEventListener("click", () => {
+      const template = state.templates.find(item => item.id === templateSelect.value);
+      applyTemplate(template);
+    });
+    saveTemplateBtn.addEventListener("click", openTemplateSaveModal);
+    confirmTemplateSaveBtn.addEventListener("click", saveCurrentTemplate);
+    cancelTemplateSaveBtn.addEventListener("click", closeTemplateSaveModal);
+    templateNameInputEl.addEventListener("keydown", event => {
+      if (event.key === "Enter") { event.preventDefault(); saveCurrentTemplate(); }
+      if (event.key === "Escape") { event.preventDefault(); closeTemplateSaveModal(); }
+    });
+    templateSaveModalEl.addEventListener("click", event => {
+      if (event.target === templateSaveModalEl) closeTemplateSaveModal();
+    });
+    autoBreakInput.addEventListener("change", () => { state.autoStartBreak = autoBreakInput.checked; saveState(); });
+    autoNextFocusInput.addEventListener("change", () => { state.autoStartNextFocus = autoNextFocusInput.checked; saveState(); });
+
+    strictToggleBtn.addEventListener("click", () => {
+      if (isRunning) return;
+      state.strictMode = !state.strictMode;
+      saveState();
+      renderStrictToggle();
+      updatePlantStage();
+    });
+
+    audioToggleBtn.addEventListener("click", toggleRainAudio);
+
+    strictBlurCheckInput.addEventListener("change", () => {
+      state.strictBlurCheck = strictBlurCheckInput.checked;
+      saveState();
+    });
+    strictFullscreenInput.addEventListener("change", () => {
+      state.strictFullscreen = strictFullscreenInput.checked;
+      saveState();
+      showToast(state.strictFullscreen ? "🖥️ Fullscreen will be required for future Strict sessions." : "🖥️ Fullscreen requirement disabled.", true);
+    });
+
+    tagPeriodControlsEl.addEventListener("click", event => {
+      const button = event.target.closest("button[data-period]");
+      if (!button) return;
+      activeTagPeriod = button.dataset.period;
+      tagPeriodControlsEl.querySelectorAll("button").forEach(btn => btn.classList.toggle("active", btn === button));
+      renderBreakdown();
+    });
+
+    historyListViewBtn.addEventListener("click", () => { historyView = "list"; renderHistory(); });
+    historyTimelineViewBtn.addEventListener("click", () => { historyView = "timeline"; renderHistory(); });
+    exportCsvBtn.addEventListener("click", exportHistoryCsv);
+    printReceiptsBtn.addEventListener("click", () => window.print());
+    exportPlotPngBtn.addEventListener("click", exportPlotPng);
+
+    addTaskBtn.addEventListener("click", () => {
+      const text=newTaskInputEl.value.trim().slice(0,100); if(!text){showToast("Enter a task first.",false);return;}
+      state.tasks.push({id:makeSessionId(),tag:state.selectedTag,text,done:false,sessionId:""}); newTaskInputEl.value="";saveState();renderStudySuite();showToast("✅ Task added.",true);
+    });
+    currentTaskSelectEl.addEventListener("change",()=>{const task=state.tasks.find(t=>t.id===currentTaskSelectEl.value);if(task)taskNameInputEl.value=task.text;});
+    addDeadlineBtn.addEventListener("click",()=>{
+      const label=deadlineLabelInputEl.value.trim().slice(0,70),date=deadlineDateInputEl.value;
+      if(!label||!/^\d{4}-\d{2}-\d{2}$/.test(date)){showToast("Enter a deadline name and date.",false);return;}
+      state.deadlines.push({id:makeSessionId(),label,date});deadlineLabelInputEl.value="";deadlineDateInputEl.value="";saveState();renderStudySuite();showToast("📅 Deadline saved.",true);
+    });
+    saveWeeklyGoalBtn.addEventListener("click",()=>{state.weeklyGoalMin=Math.max(30,Math.min(3000,Math.floor(Number(weeklyGoalInputEl.value)||300)));saveState();renderStudySuite();showToast("🎯 Weekly goal updated.",true);});
+    ambientTypeSelectEl.value=state.ambientType; ambientVolumeInputEl.value=state.ambientVolume;
+    ambientTypeSelectEl.addEventListener("change",()=>{state.ambientType=ambientTypeSelectEl.value;saveState();if(isAudioPlaying){toggleRainAudio();toggleRainAudio();}});
+    ambientVolumeInputEl.addEventListener("input",()=>{state.ambientVolume=Number(ambientVolumeInputEl.value);if(noiseGainNode)noiseGainNode.gain.setTargetAtTime(state.ambientVolume,audioCtx.currentTime,0.03);saveState();});
+    saveBreakRecallBtn.addEventListener("click",()=>{const recall=breakRecallInputEl.value.trim();if(!recall){showToast("Write one recalled idea first.",false);return;}const latest=state.history.find(h=>h.status==="completed");if(latest){latest.note=(latest.note?latest.note+" | ":"")+"Break recall: "+recall.slice(0,240);saveState();renderHistory();renderStudySuite();showToast("🧠 Recall added to the latest receipt.",true);}else showToast("No completed session to attach this recall to yet.",false);breakRecallInputEl.value="";});
+
+    saveGoalBtn.addEventListener("click", () => {
+      const val = Math.max(5, Math.min(480, Number(dailyGoalInput.value) || 60));
+      state.dailyGoalMin = val;
+      saveState();
+      renderGoal();
+      showToast(`🎯 Daily goal updated to ${val}m!`, true);
+    });
+
+    openSpinBtn.addEventListener("click", () => {
+      const canSpin = state.lastSpinDate !== getTodayStr() && !spinInProgress;
+      spinNowBtn.disabled = !canSpin;
+      spinStatusText.textContent = spinInProgress
+        ? "Your wheel is spinning..."
+        : canSpin
+          ? "Spin once per day for 5–50 bonus Temu Coins!"
+          : "You already claimed today's 99% OFF Spin! Come back tomorrow.";
+      spinModal.classList.add("open");
+    });
+
+    closeSpinBtn.addEventListener("click", () => spinModal.classList.remove("open"));
+
+    spinNowBtn.addEventListener("click", () => {
+      const spinDate = getTodayStr();
+      if (state.lastSpinDate === spinDate || spinInProgress) return;
+      spinInProgress = true;
+      spinNowBtn.disabled = true;
+
+      const prizes = [5, 10, 15, 20, 25, 50];
+      const idx = Math.floor(Math.random() * prizes.length);
+      const reward = prizes[idx];
+      const seg = 360 / prizes.length;
+      const target = (360 - (idx * seg + seg / 2)) % 360;
+      const currentAngle = ((wheelRotation % 360) + 360) % 360;
+      const adjustment = (target - currentAngle + 360) % 360;
+      const spins = 3 + Math.floor(Math.random() * 2);
+      wheelRotation += spins * 360 + adjustment;
+      wheelDisc.style.transform = `rotate(${wheelRotation}deg)`;
+      spinStatusText.textContent = "The wheel is spinning...";
+
+      setTimeout(() => {
+        state.coins += reward;
+        const yesterday = getYesterdayStr();
+        state.spinStreakDays = state.lastSpinDate === yesterday ? state.spinStreakDays + 1 : 1;
+        state.lastSpinDate = spinDate;
+        spinInProgress = false;
+        checkAchievements();
+        renderAchievements();
+        playSfx("buy");
+        saveState();
+        renderWallet();
+        spinNowBtn.disabled = state.lastSpinDate === getTodayStr();
+        spinStatusText.textContent = `🎉 JACKPOT! You won +${reward} Temu Coins!`;
+        showToast(`🎡 Daily Spin won +${reward} Temu Coins!`, true);
+      }, 2400);
+    });
+
+    prevPageBtn.addEventListener("click", () => {
+      if (currentPage > 0) { currentPage--; renderPlot(); }
+    });
+
+    nextPageBtn.addEventListener("click", () => {
+      const totalPages = Math.max(1, Math.ceil(state.plot.length / 12));
+      if (currentPage < totalPages - 1) { currentPage++; renderPlot(); }
+    });
+
+    document.querySelectorAll(".timer-type-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (isRunning) return;
+        document.querySelectorAll(".timer-type-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        timerType = btn.dataset.type;
+        saveTimerPrefs();
+        document.querySelectorAll(".timer-type-btn").forEach(b => b.classList.toggle("active", b.dataset.type === timerType));
+        countdownControlsEl.style.display = timerType === "countdown" ? "block" : "none";
+        resetReadout();
+        updatePlantStage();
+      });
+    });
+
+    modeButtonsEl.addEventListener("click", e => {
+      const btn = e.target.closest(".btn-mode");
+      if (!btn || isRunning) return;
+      document.querySelectorAll(".btn-mode").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      selectedDuration = Number(btn.dataset.seconds);
+      saveTimerPrefs();
+      resetReadout();
+      hideToast();
+    });
+
+    setCustomMinutesBtn.addEventListener("click", () => {
+      if (isRunning) return;
+      const mins = Math.max(1, Math.min(180, Number(customMinutesInput.value) || 25));
+      customMinutesInput.value = mins;
+      selectedDuration = mins * 60;
+      saveTimerPrefs();
+      document.querySelectorAll(".btn-mode").forEach(b => b.classList.remove("active"));
+      resetReadout();
+      showToast(`⏱️ Custom timer set to ${mins} minutes!`, true);
+    });
+
+    tagButtonsEl.addEventListener("click", e => {
+      const btn = e.target.closest(".btn-tag");
+      if (!btn || isRunning) return;
+      state.selectedTag = btn.dataset.tag;
+      saveState();
+      renderTags();
+      renderTaskControls();
+      updatePlantStage();
+    });
+
+    addTagBtn.addEventListener("click", () => {
+      if (isRunning) return;
+      const val = newTagInput.value.trim().slice(0, 18);
+      if (!val) return;
+      if (state.tags.some(tag => tag.toLowerCase() === val.toLowerCase())) {
+        showToast("🏷️ Tag already exists.", false);
+        return;
+      }
+      state.tags.push(val);
+      state.timeByTag[val] = state.timeByTag[val] || 0;
+      state.tagGoals[val] = state.tagGoals[val] || 0;
+      state.selectedTag = val;
+      newTagInput.value = "";
+      saveState();
+      renderTags();
+      renderBreakdown();
+      renderStudySuite();
+      updatePlantStage();
+    });
+
+    startBtn.addEventListener("click", startFocus);
+    pauseResumeBtn.addEventListener("click", togglePauseResume);
+    distractionBtn.addEventListener("click", logDistraction);
+    finishStopwatchBtn.addEventListener("click", () => {
+      if (!isRunning || timerType !== "stopwatch" || isPaused) return;
+      elapsedSeconds = Math.floor(getCurrentFocusedMs() / 1000);
+      if (elapsedSeconds < 60) {
+        showToast("⏱️ Stopwatch needs at least 60 seconds of active focus to plant.", false);
+        return;
+      }
+      timerReadoutEl.textContent = formatTime(elapsedSeconds);
+      completeFocus();
+    });
+    giveUpBtn.addEventListener("click", openGiveUpModal);
+    startBreakBtn.addEventListener("click", () => startBreakTimer(300, false));
+    skipBreakBtn.addEventListener("click", () => {
+      if (!isRunning || timerType !== "break") return;
+      stopTimer();
+      timerType = prevTimerTypeBeforeBreak;
+      prevTimerTypeBeforeBreak = "countdown";
+      breakContainerEl.style.display = "block";
+      resetReadout();
+      updatePlantStage();
+      showToast("☕ Break skipped. Back to the grind.", true);
+      const shouldAutoStart = breakWasAutomatic && state.autoStartNextFocus;
+      breakWasAutomatic = false;
+      if (shouldAutoStart) setTimeout(() => startFocus(), 250);
+    });
+
+    clearPlotBtn.addEventListener("click", () => {
+      if (!confirm("Clear your entire Discount Plot? No refunds will be issued!")) return;
+      state.plot = [];
+      currentPage = 0;
+      saveState();
+      renderPlot();
+      renderAnalytics();
+      showToast("🗑️ Plot cleared! No refunds issued.", true);
+    });
+
+    exportBtn.addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `temu_forest_backup_${getTodayStr()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast(`📤 Exported temu_forest_backup_${getTodayStr()}.json!`, true);
+    });
+
+    importBtn.addEventListener("click", () => {
+      if (isRunning) { showToast("📥 Finish the current focus or break before importing a backup.", false); return; }
+      importFileInput.click();
+    });
+    importFileInput.addEventListener("change", e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          const validated = sanitizeState(parsed);
+          if (!validated) throw new Error("Invalid structure");
+          state = validated;
+          saveState();
+          renderStrictToggle();
+          renderWallet();
+          renderGoal();
+          renderTags();
+          renderPlot();
+          renderBreakdown();
+          renderHistory();
+          renderWeeklyStats();
+          checkAchievements(true);
+          renderAnalytics();
+          renderAchievements();
+          renderStrictToggle();
+          renderShop();
+          renderTemplates();
+          renderStudySuite();
+          updateCycleLabel();
+          updatePlantStage();
+          showToast("📥 Backup validated & imported successfully!", true);
+        } catch {
+          showToast("❌ Invalid JSON backup file!", false);
+        }
+      };
+      reader.readAsText(file);
+      importFileInput.value = "";
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.code === "Space" && !isRunning && !sessionNoteModalEl.classList.contains("open") && !templateSaveModalEl.classList.contains("open") && !["INPUT", "TEXTAREA", "BUTTON", "SELECT"].includes(document.activeElement.tagName)) {
+        e.preventDefault();
+        startFocus();
+      }
+    });
+
+    window.addEventListener("beforeunload", e => {
+      if (isRunning && timerType !== "break") {
+        e.preventDefault();
+        e.returnValue = "";
+      }
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        if (sessionNoteModalEl.classList.contains("open")) { finishSessionNote(false); return; }
+        if (templateSaveModalEl.classList.contains("open")) { closeTemplateSaveModal(); return; }
+        if (spinInProgress) return;
+        if (giveUpModal.classList.contains("open")) {
+          giveUpModal.classList.remove("open");
+          giveUpStep = 1;
+        }
+        if (spinModal.classList.contains("open")) spinModal.classList.remove("open");
+      }
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      const strictActive = isRunning && !isPaused && timerType !== "break" && activeSession?.wasStrict;
+      if (document.hidden && strictActive) {
+        registerDetectedDistraction();
+        if (visibilityTimer !== null) clearTimeout(visibilityTimer);
+        visibilityTimer = setTimeout(() => {
+          visibilityTimer = null;
+          if (document.hidden && isRunning && !isPaused && timerType !== "break" && activeSession?.wasStrict) {
+            failFocus("You switched browser tabs!");
+          }
+        }, 3000);
+      } else if (!document.hidden) {
+        distractionEpisodeLogged = false;
+        if (visibilityTimer !== null) { clearTimeout(visibilityTimer); visibilityTimer = null; }
+      }
+    });
+
+    window.addEventListener("blur", () => {
+      if (!isRunning || isPaused || timerType === "break" || !activeSession?.wasStrict || !activeSession.strictBlurCheck) return;
+      registerDetectedDistraction();
+      if (blurTimer !== null) clearTimeout(blurTimer);
+      blurTimer = setTimeout(() => {
+        blurTimer = null;
+        if (isRunning && !isPaused && timerType !== "break" && activeSession?.wasStrict && activeSession.strictBlurCheck && !document.hasFocus()) {
+          failFocus("You left the app window (blur check)!");
+        }
+      }, 3000);
+    });
+
+    window.addEventListener("focus", () => {
+      distractionEpisodeLogged = false;
+      if (blurTimer !== null) { clearTimeout(blurTimer); blurTimer = null; }
+    });
+
+    document.addEventListener("fullscreenchange", () => {
+      if (document.fullscreenElement && fullscreenTimer !== null) {
+        clearTimeout(fullscreenTimer);
+        fullscreenTimer = null;
+      }
+      if (!document.fullscreenElement && isRunning && !isPaused && timerType !== "break" && activeSession?.wasStrict && activeSession.strictFullscreen) {
+        registerDetectedDistraction();
+        if (fullscreenTimer !== null) clearTimeout(fullscreenTimer);
+        fullscreenTimer = setTimeout(() => {
+          fullscreenTimer = null;
+          if (!document.fullscreenElement && isRunning && !isPaused && timerType !== "break" && activeSession?.wasStrict && activeSession.strictFullscreen) {
+            failFocus("You exited required fullscreen mode!");
+          }
+        }, 1500);
+      }
+    });
+
+    // Harmless parody theater: these urgency/viewer numbers are intentionally fictional.
+    let flashMessageIndex = 0;
+    setInterval(() => {
+      flashMessageIndex = (flashMessageIndex + 1) % FLASH_MESSAGES.length;
+      flashBannerCopyEl.textContent = FLASH_MESSAGES[flashMessageIndex].copy;
+      flashBannerTagEl.textContent = FLASH_MESSAGES[flashMessageIndex].tag;
+    }, 15000);
+
+    function updateFakeViewerCount() {
+      const viewers = Math.floor(Math.random() * 88) + 12;
+      viewerTickerEl.textContent = `👀 ${viewers} totally fictional people are viewing this plot.`;
+    }
+    updateFakeViewerCount();
+    setInterval(updateFakeViewerCount, 5000);
+
+    // Restore last-used timer mode and duration.
+    document.querySelectorAll(".timer-type-btn").forEach(b => b.classList.toggle("active", b.dataset.type === timerType));
+    countdownControlsEl.style.display = timerType === "countdown" ? "block" : "none";
+    document.querySelectorAll(".btn-mode").forEach(b => b.classList.toggle("active", Number(b.dataset.seconds) === selectedDuration));
+    if (![10, 900, 1500, 2700].includes(selectedDuration)) customMinutesInput.value = Math.round(selectedDuration / 60);
+
+    // Initial render
+    renderStrictToggle();
+    renderWallet();
+    renderGoal();
+    renderTags();
+    renderPlot();
+    renderBreakdown();
+    renderHistory();
+    renderWeeklyStats();
+    checkAchievements(true);
+    renderAnalytics();
+    renderAchievements();
+    renderShop();
+    renderTemplates();
+    renderStudySuite();
+    updateCycleLabel();
+    sessionNoteModalEl.classList.remove("open");
+    updatePlantStage();
+    resetReadout();
+  </script>
+</body>
+</html>
