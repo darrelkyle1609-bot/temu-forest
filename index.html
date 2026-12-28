@@ -884,6 +884,27 @@
     </div>
   </header>
 
+<div id="auth-panel" style="
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 99999;
+  background: white;
+  color: black;
+  padding: 20px;
+  border: 2px solid black;
+  border-radius: 10px;
+">
+  <button id="google-signin">
+    Sign in with Google
+  </button>
+
+  <p id="auth-status">Not signed in</p>
+
+  <button id="google-signout" hidden>
+    Sign out
+  </button>
+</div>
   <div class="goal-banner">
     <div>
       <strong style="color:var(--temu-red);">🔥 Streak: <span id="streakCount">0</span> days</strong>
@@ -3462,5 +3483,6 @@
     updatePlantStage();
     resetReadout();
   </script>
+  <script type="module" src="/src/main.js"></script>
 </body>
 </html>
